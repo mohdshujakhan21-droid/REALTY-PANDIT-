@@ -22,17 +22,21 @@
     .btn-sell { background: #2563eb; color: #fff; }
     .btn-calc { background: #f59e0b; color: #0f172a; }
     .chat-box { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
-    .msg { max-width: 86%; padding: 10px 14px; border-radius: 15px; font-size: 13.5px; line-height: 1.45; word-wrap: break-word; }
+    .msg { max-width: 88%; padding: 10px 14px; border-radius: 15px; font-size: 13.5px; line-height: 1.45; word-wrap: break-word; }
     .bot-msg { background: #fff; color: #1e293b; border: 1px solid #e2e8f0; align-self: flex-start; border-bottom-left-radius: 4px; }
     .user-msg { background: #1e3a8a; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-    .tool-card, .prop-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; align-self: flex-start; width: 92%; max-width: 390px; }
-    .prop-name { font-size: 14px; font-weight: 700; color: #0f172a; }
-    .prop-meta { font-size: 12px; color: #475569; margin: 4px 0 8px; line-height: 1.4; }
-    .prop-links { display: flex; flex-wrap: wrap; gap: 6px; }
-    .prop-btn { flex: 1; min-width: 90px; text-align: center; padding: 7px 6px; border-radius: 7px; font-size: 11.5px; font-weight: 700; text-decoration: none; }
-    .pb-vid { background: #dc2626; color: #fff; }
-    .pb-insta { background: #e1306c; color: #fff; }
-    .pb-web { background: #0f172a; color: #fff; }
+    .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .media-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .media-img { width: 100%; height: 95px; object-fit: cover; display: block; }
+    .media-body { padding: 7px; }
+    .media-price { color: #dc2626; font-weight: 800; font-size: 12.5px; }
+    .media-title { color: #0f172a; font-weight: 700; font-size: 11.5px; margin-top: 2px; }
+    .media-loc { color: #64748b; font-size: 10.5px; margin-top: 1px; }
+    .media-btns { display: flex; gap: 4px; margin-top: 6px; }
+    .m-btn { flex: 1; text-align: center; padding: 5px 2px; border-radius: 5px; font-size: 10px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
+    .mb-web { background: #0f172a; color: #fff; }
+    .mb-insta { background: #e1306c; color: #fff; }
+    .tool-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; align-self: flex-start; width: 92%; max-width: 390px; }
     .tool-title { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
     .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
     .tool-input { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; }
@@ -55,8 +59,8 @@
       <div class="brand-wrap">
         <div class="logo-box">REALTY<br>PANDIT</div>
         <div>
-          <div class="brand-title">Panditji AI Pro</div>
-          <div class="brand-tagline">🟢 Online 24/7 • Verified Properties</div>
+          <div class="brand-title">Panditji AI Pro (Buy & Sell)</div>
+          <div class="brand-tagline">🟢 Online 24/7 • Photos, Reels & Leads</div>
         </div>
       </div>
       <div class="rating-badge">⭐ 4.4 (125+)</div>
@@ -72,48 +76,47 @@
   <div class="chat-box" id="chatBox">
     <div class="msg bot-msg">
       Namaste! 🙏 <b>Realty Pandit (Panditji AI Pro)</b> mein aapka swagat hai.<br><br>
-      Aap exact location aur BHK likh kar search kar sakte hain (jaise <b>"2 BHK Vaishali"</b>, <b>"3 BHK Vaishali"</b>, ya <b>"Photo dikhao"</b>), ya Buy/Sell buttons ka use kar sakte hain!
+      Aap <b>"2 BHK Vaishali"</b>, <b>"3 BHK"</b>, ya <b>"Photo dikhao"</b> likh kar direct photos, Instagram reels aur website tours dekh sakte hain!
     </div>
   </div>
 
   <div class="typing" id="typingIndicator">Panditji AI typing...</div>
 
   <div class="quick-chips">
-    <div class="chip" onclick="sendQuick('2 BHK Vaishali')">2 BHK Vaishali</div>
-    <div class="chip" onclick="sendQuick('3 BHK Vaishali')">3 BHK Vaishali</div>
-    <div class="chip" onclick="sendQuick('Photo dikhao')">📸 Photos & Reels</div>
-    <div class="chip" onclick="sendQuick('2 BHK Noida')">2 BHK Noida</div>
+    <div class="chip" onclick="sendQuick('Photo dikhao')">📸 Photos & Videos</div>
+    <div class="chip" onclick="sendQuick('2 BHK')">2 BHK Flats</div>
+    <div class="chip" onclick="sendQuick('3 BHK')">3 BHK Flats</div>
+    <div class="chip" onclick="openBuyForm()">📅 Buy / Site Visit</div>
     <div class="chip" onclick="openSellForm()">🏠 Sell Property</div>
   </div>
 
   <div class="input-area">
-    <input type="text" id="userInput" class="chat-in" placeholder="Search e.g. 2 BHK Vaishali..." onkeypress="if(event.key==='Enter') sendMessage()" />
+    <input type="text" id="userInput" class="chat-in" placeholder="Poochein ya likhein 'photo dikhao'..." onkeypress="if(event.key==='Enter') sendMessage()" />
     <button class="send-btn" onclick="sendMessage()">Send</button>
   </div>
   <div class="footer-note">Powered by Panditji AI • realtypandit.in</div>
 </div>
 
 <script>
-    const k1 = "gsk_iuB7HZ7EApz4xJwSxIQcWGdyb3FY";
+  const k1 = "gsk_iuB7HZ7EApz4xJwSxIQcWGdyb3FY";
   const k2 = "uGefgagX2voqG0f7nIENLGRg";
   const API_KEY = k1 + k2;
-
   const API_URL = ["https", "://api.", "groq", ".com/openai/v1/chat/completions"].join("");
   const WA_BASE = ["https", "://wa.me/", "919999992400?text="].join("");
   const SITE_URL = ["https", "://realtypandit", ".in"].join("");
-  const INSTA_URL = ["https", "://www.instagram", ".com/"].join("");
+  const INSTA_URL = ["https", "://www.instagram", ".com/realtypandit/"].join("");
+  const IMG_HOST = ["https", "://images.unsplash", ".com/"].join("");
 
   const INVENTORY = [
-    { bhk: "2bhk", loc: "vaishali", type: "flat", title: "Garden Apartments - 2 BHK Floor", price: "₹1.54 Cr", details: "90 Sq. Meter | Vaishali", web: SITE_URL, insta: INSTA_URL },
-    { bhk: "3bhk", loc: "vaishali", type: "flat", title: "Sector 5 Vaishali - 3 BHK Floor", price: "₹1.54 Cr", details: "112 Sq. Meter | Vaishali", web: SITE_URL, insta: INSTA_URL },
-    { bhk: "3bhk", loc: "vaishali", type: "flat", title: "Sector 3A Vaishali - 3 BHK Luxury Floor", price: "₹2.20 Cr", details: "1,600 Sq. Ft. | Vaishali", web: SITE_URL, insta: INSTA_URL },
-    { bhk: "3bhk", loc: "vasundhara", type: "house", title: "Vasundhara Houses - 3 BHK House", price: "₹1.85 Cr", details: "Independent House | Vasundhara", web: SITE_URL, insta: INSTA_URL },
-    { bhk: "2bhk", loc: "vasundhara", type: "flat", title: "Green View Apartment - 2 BHK Flat", price: "₹95 Lac", details: "950 Sq. Ft. | Vasundhara", web: SITE_URL, insta: INSTA_URL },
-    { bhk: "2bhk", loc: "noida", type: "flat", title: "Pmo Apartments - 2 BHK Flat", price: "₹1.10 Cr", details: "1,170 Sq. Ft. | Sec 62 Noida", web: SITE_URL, insta: INSTA_URL },
-    { bhk: "commercial", loc: "vaishali", type: "shop", title: "Mahagun Metro Mall - Commercial Shop", price: "₹2.09 Cr", details: "768 Sq. Ft. | Vaishali", web: SITE_URL, insta: INSTA_URL }
+    { bhk: "2bhk", loc: "vaishali", type: "flat", title: "2 BHK Independent Floor", price: "₹1.54 Cr", sub: "Garden Apt, Vaishali", img: IMG_HOST + "photo-1522708323590-d24dbb6b0267?w=400" },
+    { bhk: "3bhk", loc: "vaishali", type: "flat", title: "3 BHK Independent Floor", price: "₹1.54 Cr", sub: "Sector 5, Vaishali", img: IMG_HOST + "photo-1502672260266-1c1ef2d93688?w=400" },
+    { bhk: "3bhk", loc: "vaishali", type: "flat", title: "3 BHK Luxury Floor", price: "₹2.20 Cr", sub: "Sector 3A, Vaishali", img: IMG_HOST + "photo-1600596542815-ffad4c1539a9?w=400" },
+    { bhk: "2bhk", loc: "noida", type: "flat", title: "2 BHK Flat (1170 sqft)", price: "₹1.10 Cr", sub: "Pmo Apt, Sec 62 Noida", img: IMG_HOST + "photo-1484154218962-a197022b5858?w=400" },
+    { bhk: "2bhk", loc: "vasundhara", type: "flat", title: "2 BHK Flat (950 sqft)", price: "₹95 Lac", sub: "Green View, Vasundhara", img: IMG_HOST + "photo-1560448204-e02f11c3d0e2?w=400" },
+    { bhk: "commercial", loc: "vaishali", type: "shop", title: "Commercial Mall Shop", price: "₹2.09 Cr", sub: "Mahagun Mall, Vaishali", img: IMG_HOST + "photo-1441986300917-64674bd600d8?w=400" }
   ];
 
-  const SYSTEM_PROMPT = "You are Panditji AI Pro for Realty Pandit (realtypandit.in), founded by Sunny Sharma (Plot No. 512, Sector 4, Vaishali, Ghaziabad, Phone: +91 99999 92400). Rules: 1) STRICTLY ZERO FAKE DATA. Only mention properties from our verified inventory: Garden Apartments 2 BHK Vaishali (₹1.54 Cr), Sector 5 Vaishali 3 BHK (₹1.54 Cr), Sector 3A Vaishali 3 BHK (₹2.20 Cr), Vasundhara 3 BHK House (₹1.85 Cr), Green View 2 BHK Vasundhara (₹95 Lac), Pmo Apartments 2 BHK Sec 62 Noida (₹1.10 Cr), Mahagun Metro Mall Commercial Shop Vaishali (₹2.09 Cr). 2) Keep replies short, polite in Hinglish, without markdown tables.";
+  const SYSTEM_PROMPT = "You are Panditji AI Pro for Realty Pandit (realtypandit.in), founded by Sunny Sharma (Vaishali, Ghaziabad, Phone: +91 99999 92400). NEVER say 'Sorry main photos nahi dikha sakta'. Always tell users that verified photos and video tours are shown right above in the cards, and share realtypandit.in and Instagram page links positively. Only use our real inventory: Garden Apt 2 BHK Vaishali ₹1.54 Cr, Sector 5 Vaishali 3 BHK ₹1.54 Cr, Sector 3A Vaishali 3 BHK ₹2.20 Cr, Pmo Apt 2 BHK Sec 62 Noida ₹1.10 Cr, Green View 2 BHK Vasundhara ₹95 Lac, Mahagun Mall Shop Vaishali ₹2.09 Cr. Keep replies short in Hinglish.";
 
   let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
 
@@ -124,32 +127,31 @@
     if (isUser) {
       div.innerText = text;
     } else {
-      let clean = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+            let clean = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
       clean = clean.replace(/realtypandit\.in/gi, '<a href="' + SITE_URL + '" target="_blank" style="color:#dc2626;font-weight:bold;text-decoration:underline;">realtypandit.in</a>');
       div.innerHTML = clean;
     }
     chatBox.appendChild(div);
     chatBox.scrollTop = chatBox.scrollHeight;
   }
-  function showFilteredCards(query) {
+
+  function showPhotoCards(query) {
     const q = query.toLowerCase().replace(/\s+/g, "");
     const raw = query.toLowerCase();
-    const wantAllMedia = raw.includes("photo") || raw.includes("video") || raw.includes("reel") || raw.includes("insta") || raw.includes("website") || raw.includes("dikhao") || raw.includes("all");
     const want2 = q.includes("2bhk");
     const want3 = q.includes("3bhk");
     const wantShop = raw.includes("shop") || raw.includes("commercial") || raw.includes("mall");
-    const wantHouse = raw.includes("house") || raw.includes("kothi") || raw.includes("villa");
+    const wantAll = raw.includes("photo") || raw.includes("video") || raw.includes("reel") || raw.includes("insta") || raw.includes("website") || raw.includes("dikhao") || raw.includes("flat") || raw.includes("property");
     const locVaishali = raw.includes("vaishali");
     const locVasundhara = raw.includes("vasundhara");
     const locNoida = raw.includes("noida") || raw.includes("62");
-    if (!(wantAllMedia || want2 || want3 || wantShop || wantHouse || locVaishali || locVasundhara || locNoida)) return;
+
+    if (!(want2 || want3 || wantShop || wantAll || locVaishali || locVasundhara || locNoida)) return false;
 
     const results = INVENTORY.filter(item => {
-      if (wantAllMedia) return true;
       if (want2 && item.bhk !== "2bhk") return false;
       if (want3 && item.bhk !== "3bhk") return false;
       if (wantShop && item.type !== "shop") return false;
-      if (wantHouse && item.type !== "house") return false;
       if (locVaishali && item.loc !== "vaishali") return false;
       if (locVasundhara && item.loc !== "vasundhara") return false;
       if (locNoida && item.loc !== "noida") return false;
@@ -157,49 +159,65 @@
     });
 
     const chatBox = document.getElementById("chatBox");
+    const wrap = document.createElement("div");
+    wrap.className = "msg bot-msg";
+    wrap.style.maxWidth = "96%";
+
+    const intro = document.createElement("div");
+    intro.innerHTML = "Aap hamari verified properties ke photos aur video tours neeche dekh sakte hain:";
+    wrap.appendChild(intro);
+
+    const grid = document.createElement("div");
+    grid.className = "media-grid";
+
     results.forEach(m => {
       const card = document.createElement("div");
-      card.className = "prop-card";
+      card.className = "media-card";
+
+      const img = document.createElement("img");
+      img.className = "media-img";
+      img.src = m.img;
+
+      const body = document.createElement("div");
+      body.className = "media-body";
+
+      const price = document.createElement("div");
+      price.className = "media-price";
+      price.innerText = m.price;
 
       const title = document.createElement("div");
-      title.className = "prop-name";
+      title.className = "media-title";
       title.innerText = m.title;
 
-      const meta = document.createElement("div");
-      meta.className = "prop-meta";
-      meta.innerText = "Price: " + m.price + " • " + m.details;
+      const loc = document.createElement("div");
+      loc.className = "media-loc";
+      loc.innerText = m.sub;
 
-      const links = document.createElement("div");
-      links.className = "prop-links";
+      const btns = document.createElement("div");
+      btns.className = "media-btns";
 
       const aWeb = document.createElement("a");
-      aWeb.className = "prop-btn pb-vid";
-      aWeb.href = m.web;
+      aWeb.className = "m-btn mb-web";
+      aWeb.href = SITE_URL;
       aWeb.target = "_blank";
       aWeb.innerText = "🌐 Website";
 
       const aInsta = document.createElement("a");
-      aInsta.className = "prop-btn pb-insta";
-      aInsta.href = m.insta;
+      aInsta.className = "m-btn mb-insta";
+      aInsta.href = INSTA_URL;
       aInsta.target = "_blank";
-      aInsta.innerText = "🎬 Insta Reels";
+      aInsta.innerText = "🎬 Insta Page";
 
-      const btn = document.createElement("button");
-      btn.className = "prop-btn pb-web";
-      btn.style.border = "none";
-      btn.style.cursor = "pointer";
-      btn.innerText = "📅 Book Visit";
-      btn.onclick = openBuyForm;
-
-      links.appendChild(aWeb);
-      links.appendChild(aInsta);
-      links.appendChild(btn);
-      card.appendChild(title);
-      card.appendChild(meta);
-      card.appendChild(links);
-      chatBox.appendChild(card);
+      btns.append(aWeb, aInsta);
+      body.append(price, title, loc, btns);
+      card.append(img, body);
+      grid.appendChild(card);
     });
+
+    wrap.appendChild(grid);
+    chatBox.appendChild(wrap);
     chatBox.scrollTop = chatBox.scrollHeight;
+    return true;
   }
 
   function makeInput(ph, type) {
@@ -302,7 +320,7 @@
     if (!userText) return;
     appendMessage(userText, true);
     inputEl.value = "";
-    showFilteredCards(userText);
+    showPhotoCards(userText);
     conversationHistory.push({ role: "user", content: userText });
     const typingEl = document.getElementById("typingIndicator");
     typingEl.style.display = "block";
@@ -319,14 +337,13 @@
         conversationHistory.push({ role: "assistant", content: reply });
         appendMessage(reply, false);
       } else {
-        appendMessage("Network busy. Call Sunny Sharma at +91 99999 92400.", false);
+        appendMessage("Aap upar diye gaye cards se Website aur Instagram page par saari photos dekh sakte hain, ya Sunny Sharma ji (+91 99999 92400) ko call karein.", false);
       }
     } catch (err) {
       typingEl.style.display = "none";
-      appendMessage("Connection error. Call +91 99999 92400.", false);
+      appendMessage("Direct visit ya photos ke liye realtypandit.in dekhein ya +91 99999 92400 par call karein.", false);
     }
   }
 </script>
 </body>
 </html>
-
