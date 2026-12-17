@@ -312,7 +312,8 @@
     if (!userText) return;
     appendMessage(userText, true);
     inputEl.value = "";
-    showPhotoCards(userText);
+        if (/(2\s*bhk|3\s*bhk|photo|video|reel|insta|website|dikhao|flat|property|shop|vaishali|vasundhara|noida)/i.test(userText)) { showPhotoCards(userText); return; }
+
     conversationHistory.push({ role: "user", content: userText });
     const typingEl = document.getElementById("typingIndicator");
     typingEl.style.display = "block";
