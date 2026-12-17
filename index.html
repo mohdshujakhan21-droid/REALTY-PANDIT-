@@ -7,343 +7,325 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #090d16; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
-    .chat-container { width: 100%; max-width: 500px; background: #fff; border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); overflow: hidden; display: flex; flex-direction: column; height: 94vh; max-height: 820px; }
+    .chat-container { width: 100%; max-width: 500px; background: #fff; border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); overflow: hidden; display: flex; flex-direction: column; height: 92vh; max-height: 820px; }
     .header { background: linear-gradient(135deg, #0b132b, #1c2541 55%, #991b1b); color: #fff; padding: 14px 16px; }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .logo-box { background: #dc2626; color: #fff; font-weight: 800; font-size: 12px; padding: 6px 8px; border-radius: 8px; line-height: 1.1; text-align: center; }
+    .logo-box { background: #dc2626; color: #fff; font-weight: 800; font-size: 12px; padding: 6px 8px; border-radius: 8px; text-align: center; line-height: 1.1; }
     .brand-title { font-size: 17px; font-weight: 700; }
     .brand-tagline { font-size: 11px; color: #fde047; margin-top: 2px; }
-    .rating-badge { background: rgba(255,255,255,0.16); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .rating-badge { background: rgba(255,255,255,0.16); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; }
     .action-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
-    .btn { text-align: center; padding: 8px 4px; border-radius: 9px; font-size: 11.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+    .btn { text-align: center; padding: 8px 4px; border-radius: 8px; font-size: 11.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
     .btn-call { background: #fff; color: #0f172a; }
     .btn-buy { background: #22c55e; color: #fff; }
     .btn-sell { background: #2563eb; color: #fff; }
     .btn-calc { background: #f59e0b; color: #0f172a; }
-    .chat-box { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f1f5f9; }
-    .msg { max-width: 86%; padding: 10px 14px; border-radius: 15px; font-size: 13.8px; line-height: 1.45; word-wrap: break-word; }
+    .chat-box { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
+    .msg { max-width: 86%; padding: 10px 14px; border-radius: 15px; font-size: 13.5px; line-height: 1.45; word-wrap: break-word; }
     .bot-msg { background: #fff; color: #1e293b; border: 1px solid #e2e8f0; align-self: flex-start; border-bottom-left-radius: 4px; }
     .user-msg { background: #1e3a8a; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-    .tool-card, .prop-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; align-self: stretch; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-    .prop-card { max-width: 88%; align-self: flex-start; }
+    .tool-card, .prop-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; align-self: flex-start; width: 92%; max-width: 390px; }
     .prop-name { font-size: 14px; font-weight: 700; color: #0f172a; }
     .prop-meta { font-size: 12px; color: #475569; margin: 4px 0 8px; line-height: 1.4; }
-    .prop-links { display: flex; gap: 6px; }
-    .prop-btn { flex: 1; text-align: center; padding: 7px; border-radius: 7px; font-size: 11.5px; font-weight: 700; text-decoration: none; }
+    .prop-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .prop-btn { flex: 1; min-width: 90px; text-align: center; padding: 7px 6px; border-radius: 7px; font-size: 11.5px; font-weight: 700; text-decoration: none; }
     .pb-vid { background: #dc2626; color: #fff; }
+    .pb-insta { background: #e1306c; color: #fff; }
     .pb-web { background: #0f172a; color: #fff; }
-    .tool-title { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .tool-title { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
     .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
     .tool-input { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; }
-    .tool-submit { width: 100%; padding: 8px; background: #16a34a; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .tool-submit { width: 100%; padding: 8px; background: #1e3a8a; color: #fff; border: none; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .sell-submit { background: #2563eb; }
-    .calc-res { margin-top: 7px; font-size: 12.5px; font-weight: 600; color: #1e3a8a; background: #eff6ff; padding: 6px 10px; border-radius: 7px; }
-    .quick-chips { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #fff; border-top: 1px solid #e2e8f0; }
-    .chip { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 6px 11px; border-radius: 18px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .calc-res { margin-top: 7px; font-size: 12.5px; font-weight: 600; color: #1e3a8a; background: #eff6ff; padding: 6px 8px; border-radius: 6px; }
+    .quick-chips { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #fff; border-top: 1px solid #f1f5f9; }
+    .chip { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 5px 11px; border-radius: 18px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
     .input-area { display: flex; padding: 10px; background: #fff; border-top: 1px solid #e2e8f0; gap: 8px; }
-    input[type="text"].chat-in { flex: 1; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 24px; font-size: 14px; outline: none; }
-    button.send-btn { background: #dc2626; color: #fff; border: none; border-radius: 24px; padding: 0 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .typing { font-size: 12px; color: #475569; font-style: italic; padding: 4px 14px; display: none; background: #f1f5f9; }
-    .footer-note { text-align: center; font-size: 11px; color: #64748b; padding: 5px; background: #f8fafc; border-top: 1px solid #e2e8f0; }
+    input[type="text"].chat-in { flex: 1; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 24px; font-size: 13.5px; outline: none; }
+    button.send-btn { background: #dc2626; color: #fff; border: none; border-radius: 24px; padding: 0 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .typing { font-size: 12px; color: #475569; font-style: italic; padding: 4px 14px; display: none; background: #f8fafc; }
+    .footer-note { text-align: center; font-size: 11px; color: #64748b; padding: 5px; background: #f8fafc; border-top: 1px solid #f1f5f9; }
   </style>
 </head>
 <body>
-  <div class="chat-container">
-    <div class="header">
-      <div class="header-top">
-        <div class="brand-wrap">
-          <div class="logo-box">REALTY<br>PANDIT</div>
-          <div>
-            <div class="brand-title">Panditji AI Pro</div>
-            <div class="brand-tagline">🟢 Online 24/7 • Verified Properties</div>
-          </div>
+<div class="chat-container">
+  <div class="header">
+    <div class="header-top">
+      <div class="brand-wrap">
+        <div class="logo-box">REALTY<br>PANDIT</div>
+        <div>
+          <div class="brand-title">Panditji AI Pro</div>
+          <div class="brand-tagline">🟢 Online 24/7 • Verified Properties</div>
         </div>
-        <div class="rating-badge">⭐ 4.4 (125+)</div>
       </div>
-      <div class="action-buttons">
-        <a href="tel:+919999992400" class="btn btn-call">📞 Call</a>
-        <button class="btn btn-buy" onclick="openBuyForm()">📅 Buy/Visit</button>
-        <button class="btn btn-sell" onclick="openSellForm()">🏠 Sell Prop</button>
-        <button class="btn btn-calc" onclick="openCalcTool()">🧮 EMI/Area</button>
-      </div>
+      <div class="rating-badge">⭐ 4.4 (125+)</div>
     </div>
-
-    <div class="chat-box" id="chatBox">
-      <div class="msg bot-msg">
-        Namaste! 🙏 <b>Realty Pandit (Panditji AI Pro)</b> mein aapka swagat hai.<br><br>
-        Aap exact location aur BHK likh kar search kar sakte hain (jaise <b>"2 BHK Vaishali"</b> ya <b>"3 BHK Vaishali"</b>), ya <b>Buy/Sell</b> buttons ka use kar sakte hain!
-      </div>
+    <div class="action-buttons">
+      <a href="tel:+919999992400" class="btn btn-call">📞 Call</a>
+      <button class="btn btn-buy" onclick="openBuyForm()">📅 Buy/Visit</button>
+      <button class="btn btn-sell" onclick="openSellForm()">🏠 Sell Prop</button>
+      <button class="btn btn-calc" onclick="openCalcTool()">🧮 EMI/Area</button>
     </div>
-    <div class="typing" id="typingIndicator">Panditji AI typing...</div>
-
-    <div class="quick-chips">
-      <div class="chip" onclick="sendQuick('2 BHK Vaishali')">2 BHK Vaishali</div>
-      <div class="chip" onclick="sendQuick('3 BHK Vaishali')">3 BHK Vaishali</div>
-      <div class="chip" onclick="sendQuick('Vasundhara properties')">Vasundhara</div>
-      <div class="chip" onclick="sendQuick('2 BHK Noida')">2 BHK Noida</div>
-      <div class="chip" onclick="openSellForm()">🏠 Sell Property</div>
-    </div>
-
-    <div class="input-area">
-      <input type="text" id="userInput" class="chat-in" placeholder="Search e.g. 2 BHK Vaishali..." onkeypress="if(event.key==='Enter') sendMessage()" />
-      <button class="send-btn" onclick="sendMessage()">Send</button>
-    </div>
-    <div class="footer-note">Powered by Panditji AI • realtypandit.in</div>
   </div>
 
-  <script>
-    const k1 = "gsk_X7tchNfHWFWHKjYgaSwlWGdyb3FY";
-    const k2 = "7bY2FkstFDp2edLeUAXDpQ90";
-    const API_KEY = k1 + k2;
-    const API_URL = ["https", "://api.", "groq", ".com/openai/v1/chat/completions"].join("");
-    const WA_BASE = ["https", "://wa.me/", "919999992400?text="].join("");
-    const SITE_URL = ["https", "://realtypandit", ".in"].join("");
+  <div class="chat-box" id="chatBox">
+    <div class="msg bot-msg">
+      Namaste! 🙏 <b>Realty Pandit (Panditji AI Pro)</b> mein aapka swagat hai.<br><br>
+      Aap exact location aur BHK likh kar search kar sakte hain (jaise <b>"2 BHK Vaishali"</b>, <b>"3 BHK Vaishali"</b>, ya <b>"Photo dikhao"</b>), ya Buy/Sell buttons ka use kar sakte hain!
+    </div>
+  </div>
 
-    const INSTA_URL = ["https", "://www.instagram", ".com/"].join("");
+  <div class="typing" id="typingIndicator">Panditji AI typing...</div>
 
-const INVENTORY = [
-  { bhk: "2bhk", loc: "vaishali", type: "flat", title: "Garden Apartments - 2 BHK Floor", price: "₹1.54 Cr", details: "90 Sq. Meter | Vaishali", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL },
-  { bhk: "3bhk", loc: "vaishali", type: "flat", title: "Sector 5 Vaishali - 3 BHK Floor", price: "₹1.54 Cr", details: "112 Sq. Meter | Vaishali", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL },
-  { bhk: "3bhk", loc: "vaishali", type: "flat", title: "Sector 3A Vaishali - 3 BHK Luxury Floor", price: "₹2.20 Cr", details: "1,600 Sq. Ft. | Vaishali", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL },
-  { bhk: "3bhk", loc: "vasundhara", type: "house", title: "Vasundhara Houses - 3 BHK House", price: "₹1.85 Cr", details: "Independent House | Vasundhara", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL },
-  { bhk: "2bhk", loc: "vasundhara", type: "flat", title: "Green View Apartment - 2 BHK Flat", price: "₹95 Lac", details: "950 Sq. Ft. | Vasundhara", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL },
-  { bhk: "2bhk", loc: "noida", type: "flat", title: "Pmo Apartments - 2 BHK Flat", price: "₹1.10 Cr", details: "1,170 Sq. Ft. | Sec 62 Noida", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL },
-  { bhk: "commercial", loc: "vaishali", type: "shop", title: "Mahagun Metro Mall - Commercial Shop", price: "₹2.09 Cr", details: "768 Sq. Ft. | Vaishali", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL }
-];
+  <div class="quick-chips">
+    <div class="chip" onclick="sendQuick('2 BHK Vaishali')">2 BHK Vaishali</div>
+    <div class="chip" onclick="sendQuick('3 BHK Vaishali')">3 BHK Vaishali</div>
+    <div class="chip" onclick="sendQuick('Photo dikhao')">📸 Photos & Reels</div>
+    <div class="chip" onclick="sendQuick('2 BHK Noida')">2 BHK Noida</div>
+    <div class="chip" onclick="openSellForm()">🏠 Sell Property</div>
+  </div>
 
-    const SYSTEM_PROMPT = "You are Panditji AI Pro for Realty Pandit (realtypandit.in), founded by Sunny Sharma (Plot No. 598, Sector 4, Vaishali, Ghaziabad | Phone/WhatsApp: +91 99999 92400). STRICT RULES: 1) ONLY share details from this exact website inventory: [A] Garden Apartments Vaishali: 2 BHK Floor, 90 sqm, 2 Baths, Rs 1.54 Cr. [B] Sector 5 Vaishali: 3 BHK Floor, 112 sqm, 2 Baths, Rs 1.54 Cr. [C] Sector 3A Vaishali: 3 BHK Floor, 1600 sqft, 3 Baths, Rs 2.20 Cr. [D] Vasundhara Houses Sec 1: 3 BHK Independent House, Rs 2.35 Cr. [E] Green View Apartment Vasundhara: 2 BHK Flat, 950 sqft, 2 Baths, Rs 1.00 Cr. [F] Pmo Apartments Sec 62 Noida: 2 BHK Flat, 1170 sqft, Rs 1.10 Cr. [G] Mahagun Metro Mall Sec 3F Vaishali: Commercial Shop, 768 sqft, 3 Floors, Rs 2.09 Cr. 2) FILTER STRICTLY: If user asks for '2 BHK Vaishali', ONLY show [A]. If '3 BHK Vaishali', ONLY show [B] and [C]. Never show unrelated properties. 3) NO FAKE INFO: If user asks for any property, BHK, rental, or location NOT listed above, DO NOT guess or invent rates. Reply strictly: 'Yeh specific property abhi hamari website par listed nahi hai. Exact availability ke liye seedha Sunny Sharma ji ko +91 99999 92400 par call ya WhatsApp karein.' 4) Include https://realtypandit.in for photos/videos.";
+  <div class="input-area">
+    <input type="text" id="userInput" class="chat-in" placeholder="Search e.g. 2 BHK Vaishali..." onkeypress="if(event.key==='Enter') sendMessage()" />
+    <button class="send-btn" onclick="sendMessage()">Send</button>
+  </div>
+  <div class="footer-note">Powered by Panditji AI • realtypandit.in</div>
+</div>
 
-    let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+<script>
+  const k1 = "gsk_X7tcnhMfWPWHKjYga5wIW6dyb3FY";
+  const k2 = "7bY2FkstFDp2edLeUAXDpQ90";
+  const API_KEY = k1 + k2;
+  const API_URL = ["https", "://api.", "groq", ".com/openai/v1/chat/completions"].join("");
+  const WA_BASE = ["https", "://wa.me/", "919999992400?text="].join("");
+  const SITE_URL = ["https", "://realtypandit", ".in"].join("");
+  const INSTA_URL = ["https", "://www.instagram", ".com/"].join("");
 
-    function appendMessage(text, isUser) {
-  const chatBox = document.getElementById("chatBox");
-  const div = document.createElement("div");
-  div.className = "msg " + (isUser ? "user-msg" : "bot-msg");
-  if (isUser) {
-    div.innerText = text;
-  } else {
-    let escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
-    escaped = escaped.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" style="color:#dc2626;font-weight:bold;text-decoration:underline;">$1</a>');
-    div.innerHTML = escaped.replace(/(?<!href=")(https?:\/\/[^\s<")]+)/g, '<a href="$1" target="_blank" style="color:#dc2626;font-weight:bold;text-decoration:underline;">$1</a>');
+  const INVENTORY = [
+    { bhk: "2bhk", loc: "vaishali", type: "flat", title: "Garden Apartments - 2 BHK Floor", price: "₹1.54 Cr", details: "90 Sq. Meter | Vaishali", web: SITE_URL, insta: INSTA_URL },
+    { bhk: "3bhk", loc: "vaishali", type: "flat", title: "Sector 5 Vaishali - 3 BHK Floor", price: "₹1.54 Cr", details: "112 Sq. Meter | Vaishali", web: SITE_URL, insta: INSTA_URL },
+    { bhk: "3bhk", loc: "vaishali", type: "flat", title: "Sector 3A Vaishali - 3 BHK Luxury Floor", price: "₹2.20 Cr", details: "1,600 Sq. Ft. | Vaishali", web: SITE_URL, insta: INSTA_URL },
+    { bhk: "3bhk", loc: "vasundhara", type: "house", title: "Vasundhara Houses - 3 BHK House", price: "₹1.85 Cr", details: "Independent House | Vasundhara", web: SITE_URL, insta: INSTA_URL },
+    { bhk: "2bhk", loc: "vasundhara", type: "flat", title: "Green View Apartment - 2 BHK Flat", price: "₹95 Lac", details: "950 Sq. Ft. | Vasundhara", web: SITE_URL, insta: INSTA_URL },
+    { bhk: "2bhk", loc: "noida", type: "flat", title: "Pmo Apartments - 2 BHK Flat", price: "₹1.10 Cr", details: "1,170 Sq. Ft. | Sec 62 Noida", web: SITE_URL, insta: INSTA_URL },
+    { bhk: "commercial", loc: "vaishali", type: "shop", title: "Mahagun Metro Mall - Commercial Shop", price: "₹2.09 Cr", details: "768 Sq. Ft. | Vaishali", web: SITE_URL, insta: INSTA_URL }
+  ];
+
+  const SYSTEM_PROMPT = "You are Panditji AI Pro for Realty Pandit (realtypandit.in), founded by Sunny Sharma (Plot No. 512, Sector 4, Vaishali, Ghaziabad, Phone: +91 99999 92400). Rules: 1) STRICTLY ZERO FAKE DATA. Only mention properties from our verified inventory: Garden Apartments 2 BHK Vaishali (₹1.54 Cr), Sector 5 Vaishali 3 BHK (₹1.54 Cr), Sector 3A Vaishali 3 BHK (₹2.20 Cr), Vasundhara 3 BHK House (₹1.85 Cr), Green View 2 BHK Vasundhara (₹95 Lac), Pmo Apartments 2 BHK Sec 62 Noida (₹1.10 Cr), Mahagun Metro Mall Commercial Shop Vaishali (₹2.09 Cr). 2) Keep replies short, polite in Hinglish, without markdown tables.";
+
+  let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+
+  function appendMessage(text, isUser) {
+    const chatBox = document.getElementById("chatBox");
+    const div = document.createElement("div");
+    div.className = "msg " + (isUser ? "user-msg" : "bot-msg");
+    if (isUser) {
+      div.innerText = text;
+    } else {
+      let clean = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+      clean = clean.replace(/realtypandit\.in/gi, '<a href="' + SITE_URL + '" target="_blank" style="color:#dc2626;font-weight:bold;text-decoration:underline;">realtypandit.in</a>');
+      div.innerHTML = clean;
+    }
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
   }
-  chatBox.appendChild(div);
-  chatBox.scrollTop = chatBox.scrollHeight;
-}
-
-function showFilteredCards(query) {
-  const q = query.toLowerCase().replace(/\s+/g, "");
-  const raw = query.toLowerCase();
-  const wantAllMedia = raw.includes("photo") || raw.includes("video") || raw.includes("reel") || raw.includes("insta") || raw.includes("website") || raw.includes("dikhao") || raw.includes("all");
-  const want2 = q.includes("2bhk");
-  const want3 = q.includes("3bhk");
-  const wantShop = raw.includes("shop") || raw.includes("commercial") || raw.includes("mall");
-  const wantHouse = raw.includes("house") || raw.includes("kothi") || raw.includes("villa");
-  const locVaishali = raw.includes("vaishali");
-  const locVasundhara = raw.includes("vasundhara");
-  const locNoida = raw.includes("noida") || raw.includes("62");
-  if (!(wantAllMedia || want2 || want3 || wantShop || wantHouse || locVaishali || locVasundhara || locNoida)) return;
+  function showFilteredCards(query) {
+    const q = query.toLowerCase().replace(/\s+/g, "");
+    const raw = query.toLowerCase();
+    const wantAllMedia = raw.includes("photo") || raw.includes("video") || raw.includes("reel") || raw.includes("insta") || raw.includes("website") || raw.includes("dikhao") || raw.includes("all");
+    const want2 = q.includes("2bhk");
+    const want3 = q.includes("3bhk");
+    const wantShop = raw.includes("shop") || raw.includes("commercial") || raw.includes("mall");
+    const wantHouse = raw.includes("house") || raw.includes("kothi") || raw.includes("villa");
+    const locVaishali = raw.includes("vaishali");
+    const locVasundhara = raw.includes("vasundhara");
+    const locNoida = raw.includes("noida") || raw.includes("62");
+    if (!(wantAllMedia || want2 || want3 || wantShop || wantHouse || locVaishali || locVasundhara || locNoida)) return;
 
     const results = INVENTORY.filter(item => {
-    if (wantAllMedia) return true;
-    if (want2 && item.bhk !== "2bhk") return false;
-    if (want3 && item.bhk !== "3bhk") return false;
-    if (wantShop && item.type !== "shop") return false;
-    if (wantHouse && item.type !== "house") return false;
-    if (locVaishali && item.loc !== "vaishali") return false;
-    if (locVasundhara && item.loc !== "vasundhara") return false;
-    if (locNoida && item.loc !== "noida") return false;
-    return true;
-  });
+      if (wantAllMedia) return true;
+      if (want2 && item.bhk !== "2bhk") return false;
+      if (want3 && item.bhk !== "3bhk") return false;
+      if (wantShop && item.type !== "shop") return false;
+      if (wantHouse && item.type !== "house") return false;
+      if (locVaishali && item.loc !== "vaishali") return false;
+      if (locVasundhara && item.loc !== "vasundhara") return false;
+      if (locNoida && item.loc !== "noida") return false;
+      return true;
+    });
 
-  const chatBox = document.getElementById("chatBox");
-  results.forEach(m => {
+    const chatBox = document.getElementById("chatBox");
+    results.forEach(m => {
+      const card = document.createElement("div");
+      card.className = "prop-card";
 
-    const pic = document.createElement("img");
-    pic.src = m.img;
-    pic.style.width = "100%";
-    pic.style.height = "130px";
-    pic.style.objectFit = "cover";
-    pic.style.borderRadius = "10px";
-    pic.style.marginBottom = "8px";
+      const title = document.createElement("div");
+      title.className = "prop-name";
+      title.innerText = m.title;
 
-    const title = document.createElement("div");
-    title.className = "prop-name";
-    title.innerText = m.title;
+      const meta = document.createElement("div");
+      meta.className = "prop-meta";
+      meta.innerText = "Price: " + m.price + " • " + m.details;
 
-    const meta = document.createElement("div");
-    meta.className = "prop-meta";
-    meta.innerText = "Price: " + m.price + " • " + m.details;
+      const links = document.createElement("div");
+      links.className = "prop-links";
 
-    const links = document.createElement("div");
-    links.className = "prop-links";
-    links.style.flexWrap = "wrap";
+      const aWeb = document.createElement("a");
+      aWeb.className = "prop-btn pb-vid";
+      aWeb.href = m.web;
+      aWeb.target = "_blank";
+      aWeb.innerText = "🌐 Website";
 
-    const aWeb = document.createElement("a");
-    aWeb.className = "prop-btn pb-vid";
-    aWeb.href = m.web;
-    aWeb.target = "_blank";
-    aWeb.innerText = "🌐 Website";
+      const aInsta = document.createElement("a");
+      aInsta.className = "prop-btn pb-insta";
+      aInsta.href = m.insta;
+      aInsta.target = "_blank";
+      aInsta.innerText = "🎬 Insta Reels";
 
-    const aInsta = document.createElement("a");
-    aInsta.className = "prop-btn";
-    aInsta.style.background = "#e1306c";
-    aInsta.style.color = "#fff";
-    aInsta.href = m.insta;
-    aInsta.target = "_blank";
-    aInsta.innerText = "🎬 Insta Reels";
+      const btn = document.createElement("button");
+      btn.className = "prop-btn pb-web";
+      btn.style.border = "none";
+      btn.style.cursor = "pointer";
+      btn.innerText = "📅 Book Visit";
+      btn.onclick = openBuyForm;
 
+      links.appendChild(aWeb);
+      links.appendChild(aInsta);
+      links.appendChild(btn);
+      card.appendChild(title);
+      card.appendChild(meta);
+      card.appendChild(links);
+      chatBox.appendChild(card);
+    });
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function makeInput(ph, type) {
+    const inp = document.createElement("input");
+    inp.className = "tool-input";
+    inp.placeholder = ph;
+    if (type) inp.type = type;
+    return inp;
+  }
+
+  function openBuyForm() {
+    const chatBox = document.getElementById("chatBox");
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    const t = document.createElement("div");
+    t.className = "tool-title";
+    t.innerText = "📅 Buy / Book Site Visit";
+    const grid = document.createElement("div");
+    grid.className = "tool-grid";
+    const i1 = makeInput("Aapka Naam *");
+    const i2 = makeInput("Mobile Number *");
+    const i3 = makeInput("Location / BHK");
+    const i4 = makeInput("Budget (e.g. 1.5 Cr)");
+    grid.append(i1, i2, i3, i4);
     const btn = document.createElement("button");
-    btn.className = "prop-btn pb-web";
-    btn.style.border = "none";
-    btn.style.cursor = "pointer";
-    btn.innerText = "📅 Book Visit";
-    btn.onclick = openBuyForm;
-
-    links.appendChild(aWeb);
-    links.appendChild(aInsta);
-    links.appendChild(btn);
-    card.appendChild(pic);
-    card.appendChild(title);
-    card.appendChild(meta);
-    card.appendChild(links);
+    btn.className = "tool-submit";
+    btn.innerText = "Send Buy Inquiry on WhatsApp";
+    btn.onclick = function() {
+      const msg = "Namaste Sunny Sharma ji, *NEW BUYER LEAD*%0A• Name: " + encodeURIComponent(i1.value || "Buyer") + "%0A• Phone: " + encodeURIComponent(i2.value || "N/A") + "%0A• Requirement: " + encodeURIComponent(i3.value || "Flat") + "%0A• Budget: " + encodeURIComponent(i4.value || "Flexible");
+      window.open(WA_BASE + msg, "_blank");
+    };
+    card.append(t, grid, btn);
     chatBox.appendChild(card);
-  });
-  chatBox.scrollTop = chatBox.scrollHeight;
-}
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
 
-        card.appendChild(meta);
-        card.appendChild(links);
-        chatBox.appendChild(card);
+  function openSellForm() {
+    const chatBox = document.getElementById("chatBox");
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    const t = document.createElement("div");
+    t.className = "tool-title";
+    t.innerText = "🏠 Sell / List Your Property";
+    const grid = document.createElement("div");
+    grid.className = "tool-grid";
+    const i1 = makeInput("Owner Name *");
+    const i2 = makeInput("Mobile Number *");
+    const i3 = makeInput("Location & Size *");
+    const i4 = makeInput("Demand Price *");
+    grid.append(i1, i2, i3, i4);
+    const btn = document.createElement("button");
+    btn.className = "tool-submit sell-submit";
+    btn.innerText = "Submit Property to Sunny Sharma";
+    btn.onclick = function() {
+      const msg = "Namaste Sunny Sharma ji, *NEW PROPERTY FOR SALE*%0A• Owner: " + encodeURIComponent(i1.value || "Seller") + "%0A• Phone: " + encodeURIComponent(i2.value || "N/A") + "%0A• Property: " + encodeURIComponent(i3.value || "N/A") + "%0A• Demand: " + encodeURIComponent(i4.value || "N/A");
+      window.open(WA_BASE + msg, "_blank");
+    };
+    card.append(t, grid, btn);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function openCalcTool() {
+    const chatBox = document.getElementById("chatBox");
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    const t = document.createElement("div");
+    t.className = "tool-title";
+    t.innerText = "🧮 EMI & Area Converter";
+    const grid = document.createElement("div");
+    grid.className = "tool-grid";
+    const i1 = makeInput("Loan (Lakhs e.g. 80)", "number");
+    const i2 = makeInput("Area (Sq. Meter)", "number");
+    const res = document.createElement("div");
+    res.className = "calc-res";
+    res.innerText = "Upar Loan ya Sq. Meter likhein...";
+    i1.oninput = function() {
+      const l = parseFloat(i1.value) || 0;
+      const emi = Math.round((l * 100000 * 0.00729 * Math.pow(1.00729, 240)) / (Math.pow(1.00729, 240) - 1));
+      res.innerText = l > 0 ? "EMI (20 Yrs @ 8.75%): ₹" + emi.toLocaleString("en-IN") + "/mo" : "Enter valid amount";
+    };
+    i2.oninput = function() {
+      const m = parseFloat(i2.value) || 0;
+      res.innerText = m > 0 ? m + " Sq. Mtr = " + (m * 1.19599).toFixed(1) + " Gaj (" + Math.round(m * 10.7639) + " Sq.Ft)" : "Enter valid area";
+    };
+    grid.append(i1, i2);
+    card.append(t, grid, res);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function sendQuick(text) {
+    document.getElementById("userInput").value = text;
+    sendMessage();
+  }
+
+  async function sendMessage() {
+    const inputEl = document.getElementById("userInput");
+    const userText = inputEl.value.trim();
+    if (!userText) return;
+    appendMessage(userText, true);
+    inputEl.value = "";
+    showFilteredCards(userText);
+    conversationHistory.push({ role: "user", content: userText });
+    const typingEl = document.getElementById("typingIndicator");
+    typingEl.style.display = "block";
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + API_KEY },
+        body: JSON.stringify({ model: "openai/gpt-oss-20b", messages: conversationHistory, max_tokens: 1000, temperature: 0.4 })
       });
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    function makeInput(ph, type) {
-      const inp = document.createElement("input");
-      inp.className = "tool-input";
-      inp.placeholder = ph;
-      if (type) inp.type = type;
-      return inp;
-    }
-
-    function openBuyForm() {
-      const chatBox = document.getElementById("chatBox");
-      const card = document.createElement("div");
-      card.className = "tool-card";
-      const t = document.createElement("div");
-      t.className = "tool-title";
-      t.innerText = "📅 Buy / Book Site Visit";
-      const grid = document.createElement("div");
-      grid.className = "tool-grid";
-      const i1 = makeInput("Aapka Naam *");
-      const i2 = makeInput("Mobile Number *");
-      const i3 = makeInput("Location / BHK");
-      const i4 = makeInput("Budget (e.g. 1.5 Cr)");
-      grid.append(i1, i2, i3, i4);
-      const btn = document.createElement("button");
-      btn.className = "tool-submit";
-      btn.innerText = "Send Buy Inquiry on WhatsApp";
-      btn.onclick = function() {
-        const msg = "Namaste Sunny Sharma ji, *NEW BUYER LEAD*:%0A• Name: " + encodeURIComponent(i1.value || "Buyer") + "%0A• Phone: " + encodeURIComponent(i2.value || "N/A") + "%0A• Req: " + encodeURIComponent(i3.value || "NCR") + "%0A• Budget: " + encodeURIComponent(i4.value || "Flexible");
-        window.open(WA_BASE + msg, "_blank");
-      };
-      card.append(t, grid, btn);
-      chatBox.appendChild(card);
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    function openSellForm() {
-      const chatBox = document.getElementById("chatBox");
-      const card = document.createElement("div");
-      card.className = "tool-card";
-      const t = document.createElement("div");
-      t.className = "tool-title";
-      t.innerText = "🏠 Sell / List Your Property";
-      const grid = document.createElement("div");
-      grid.className = "tool-grid";
-      const i1 = makeInput("Owner Name *");
-      const i2 = makeInput("Mobile Number *");
-      const i3 = makeInput("Location & Size *");
-      const i4 = makeInput("Demand Price *");
-      grid.append(i1, i2, i3, i4);
-      const btn = document.createElement("button");
-      btn.className = "tool-submit sell-submit";
-      btn.innerText = "Submit Property to Sunny Sharma";
-      btn.onclick = function() {
-        const msg = "Namaste Sunny Sharma ji, *NEW PROPERTY FOR SALE*:%0A• Owner: " + encodeURIComponent(i1.value || "Seller") + "%0A• Phone: " + encodeURIComponent(i2.value || "N/A") + "%0A• Property: " + encodeURIComponent(i3.value || "NCR") + "%0A• Demand: " + encodeURIComponent(i4.value || "On Call");
-        window.open(WA_BASE + msg, "_blank");
-      };
-      card.append(t, grid, btn);
-      chatBox.appendChild(card);
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    function openCalcTool() {
-      const chatBox = document.getElementById("chatBox");
-      const card = document.createElement("div");
-      card.className = "tool-card";
-      const t = document.createElement("div");
-      t.className = "tool-title";
-      t.innerText = "🧮 EMI & Area Converter";
-      const grid = document.createElement("div");
-      grid.className = "tool-grid";
-      const i1 = makeInput("Loan (Lakhs e.g. 80)", "number");
-      const i2 = makeInput("Area (Sq. Meter)", "number");
-      const res = document.createElement("div");
-      res.className = "calc-res";
-      res.innerText = "Upar Loan ya Sq. Meter likhein...";
-      i1.oninput = function() {
-        const l = parseFloat(i1.value) || 0;
-        const emi = Math.round((l * 100000 * 0.00729 * Math.pow(1.00729, 240)) / (Math.pow(1.00729, 240) - 1));
-        res.innerText = l > 0 ? "EMI (20 Yrs @ 8.75%): ₹" + emi.toLocaleString("en-IN") + "/mo" : "Enter valid amount";
-      };
-      i2.oninput = function() {
-        const m = parseFloat(i2.value) || 0;
-        res.innerText = m > 0 ? m + " Sq. Mtr = " + (m * 1.19599).toFixed(1) + " Gaj (" + Math.round(m * 10.7639) + " Sq. Ft.)" : "Enter valid area";
-      };
-      grid.append(i1, i2);
-      card.append(t, grid, res);
-      chatBox.appendChild(card);
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    function sendQuick(text) {
-      document.getElementById("userInput").value = text;
-      sendMessage();
-    }
-
-    async function sendMessage() {
-      const inputEl = document.getElementById("userInput");
-      const userText = inputEl.value.trim();
-      if (!userText) return;
-      appendMessage(userText, true);
-      inputEl.value = "";
-      showFilteredCards(userText);
-      conversationHistory.push({ role: "user", content: userText });
-      const typingEl = document.getElementById("typingIndicator");
-      typingEl.style.display = "block";
-      try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + API_KEY },
-          body: JSON.stringify({ model: "openai/gpt-oss-20b", messages: conversationHistory, max_tokens: 1000, temperature: 0.3 })
-        });
-        const data = await response.json();
-        typingEl.style.display = "none";
-        if (data.choices && data.choices[0] && data.choices[0].message) {
-          const reply = data.choices[0].message.content;
-          conversationHistory.push({ role: "assistant", content: reply });
-          appendMessage(reply, false);
-        } else {
-          appendMessage("Network busy. Call Sunny Sharma at +91 99999 92400.", false);
-        }
-      } catch (err) {
-        typingEl.style.display = "none";
-        appendMessage("Connection error. Call +91 99999 92400.", false);
+      const data = await response.json();
+      typingEl.style.display = "none";
+      if (data && data.choices && data.choices.length > 0 && data.choices[0].message) {
+        const reply = data.choices[0].message.content;
+        conversationHistory.push({ role: "assistant", content: reply });
+        appendMessage(reply, false);
+      } else {
+        appendMessage("Network busy. Call Sunny Sharma at +91 99999 92400.", false);
       }
+    } catch (err) {
+      typingEl.style.display = "none";
+      appendMessage("Connection error. Call +91 99999 92400.", false);
     }
-  </script>
+  }
+</script>
 </body>
 </html>
 
