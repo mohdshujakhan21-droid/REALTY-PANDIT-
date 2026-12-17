@@ -114,41 +114,44 @@
     let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
 
     function appendMessage(text, isUser) {
-      const chatBox = document.getElementById("chatBox");
-      const div = document.createElement("div");
-      div.className = "msg " + (isUser ? "user-msg" : "bot-msg");
-      if (isUser) {
-        div.innerText = text;
-      } else {
-        const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
-        div.innerHTML = escaped.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" style="color:#dc2626;font-weight:700;text-decoration:underline;">$1</a>');
-      }
-      chatBox.appendChild(div);
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
+  const chatBox = document.getElementById("chatBox");
+  const div = document.createElement("div");
+  div.className = "msg " + (isUser ? "user-msg" : "bot-msg");
+  if (isUser) {
+    div.innerText = text;
+  } else {
+    let escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+    escaped = escaped.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" style="color:#dc2626;font-weight:bold;text-decoration:underline;">$1</a>');
+    div.innerHTML = escaped.replace(/(?<!href=")(https?:\/\/[^\s<")]+)/g, '<a href="$1" target="_blank" style="color:#dc2626;font-weight:bold;text-decoration:underline;">$1</a>');
+  }
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
 
-    function showFilteredCards(query) {
-      const q = query.toLowerCase().replace(/\s+/g, "");
-      const raw = query.toLowerCase();
-      const want2 = q.includes("2bhk");
-      const want3 = q.includes("3bhk");
-      const wantShop = raw.includes("shop") || raw.includes("commercial") || raw.includes("mall");
-      const wantHouse = raw.includes("house") || raw.includes("kothi") || raw.includes("villa");
-      const locVaishali = raw.includes("vaishali");
-      const locVasundhara = raw.includes("vasundhara");
-      const locNoida = raw.includes("noida") || raw.includes("62");
-      if (!(want2 || want3 || wantShop || wantHouse || locVaishali || locVasundhara || locNoida)) return;
+function showFilteredCards(query) {
+  const q = query.toLowerCase().replace(/\s+/g, "");
+  const raw = query.toLowerCase();
+  const wantAllMedia = raw.includes("photo") || raw.includes("video") || raw.includes("reel") || raw.includes("insta") || raw.includes("website") || raw.includes("dikhao") || raw.includes("all");
+  const want2 = q.includes("2bhk");
+  const want3 = q.includes("3bhk");
+  const wantShop = raw.includes("shop") || raw.includes("commercial") || raw.includes("mall");
+  const wantHouse = raw.includes("house") || raw.includes("kothi") || raw.includes("villa");
+  const locVaishali = raw.includes("vaishali");
+  const locVasundhara = raw.includes("vasundhara");
+  const locNoida = raw.includes("noida") || raw.includes("62");
+  if (!(wantAllMedia || want2 || want3 || wantShop || wantHouse || locVaishali || locVasundhara || locNoida)) return;
 
-      const results = INVENTORY.filter(item => {
-        if (want2 && item.bhk !== "2bhk") return false;
-        if (want3 && item.bhk !== "3bhk") return false;
-        if (wantShop && item.type !== "shop") return false;
-        if (wantHouse && item.type !== "house") return false;
-        if (locVaishali && item.loc !== "vaishali") return false;
-        if (locVasundhara && item.loc !== "vasundhara") return false;
-        if (locNoida && item.loc !== "noida") return false;
-        return true;
-      });
+  const results = INVENTORY.filter(item => {
+    if (wantAllMedia) return true;
+    if (want2 && item.bhk !== "2bhk") return false;
+    if (want3 && item.bhk !== "3bhk") return false;
+    if (wantShop && item.type !== "shop") return false;
+    if (wantHouse && item.type !== "house") return false;
+    if (locVaishali && item.loc !== "vaishali") return false;
+    if (locVasundhara && item.loc !== "vasundhara") return false;
+    if (locNoida && item.loc !== "noida") return false;
+    return true;
+  });
 
       const chatBox = document.getElementById("chatBox");
       results.forEach(m => {
