@@ -27,15 +27,23 @@
     .user-msg { background: #1e3a8a; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
     .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .media-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-    .media-img { width: 100%; height: 95px; object-fit: cover; display: block; cursor: pointer; }
-    .media-body { padding: 7px; }
-    .media-price { color: #dc2626; font-weight: 800; font-size: 12.5px; }
-    .media-title { color: #0f172a; font-weight: 700; font-size: 11.5px; margin-top: 2px; }
-    .media-loc { color: #64748b; font-size: 10.5px; margin-top: 1px; }
-    .media-btns { display: flex; gap: 4px; margin-top: 6px; }
-    .m-btn { flex: 1; text-align: center; padding: 5px 2px; border-radius: 5px; font-size: 10px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
+    .media-body { padding: 8px; }
+    .media-price { color: #dc2626; font-weight: 800; font-size: 13px; }
+    .media-title { color: #0f172a; font-weight: 700; font-size: 12px; margin-top: 2px; }
+    .media-loc { color: #64748b; font-size: 11px; margin-top: 1px; }
+    .media-btns { display: flex; gap: 4px; margin-top: 7px; }
+    .m-btn { flex: 1; text-align: center; padding: 5px 2px; border-radius: 5px; font-size: 10.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
     .mb-web { background: #0f172a; color: #fff; }
     .mb-insta { background: #e1306c; color: #fff; }
+    .smart-summary { background: #f0fdf4; border: 1.5px solid #16a34a; border-radius: 14px; padding: 12px; align-self: flex-start; width: 94%; max-width: 400px; }
+    .smart-seller { background: #eff6ff; border-color: #2563eb; }
+    .sum-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #16a34a; color: #fff; margin-bottom: 6px; }
+    .smart-seller .sum-badge { background: #2563eb; }
+    .sum-row { font-size: 12.5px; color: #0f172a; margin: 3px 0; }
+    .sum-actions { display: flex; gap: 6px; margin-top: 9px; }
+    .sum-btn { flex: 1; padding: 8px 6px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; background: #15803d; cursor: pointer; text-align: center; text-decoration: none; }
+    .smart-seller .sum-btn { background: #1d4ed8; }
+    .sum-btn-sec { background: #0f172a !important; }
     .tool-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; align-self: flex-start; width: 92%; max-width: 390px; }
     .tool-title { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
     .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
@@ -59,8 +67,8 @@
       <div class="brand-wrap">
         <div class="logo-box">REALTY<br>PANDIT</div>
         <div>
-          <div class="brand-title">Panditji AI Pro (Buy & Sell)</div>
-          <div class="brand-tagline">🟢 Online 24/7 • Verified Properties</div>
+          <div class="brand-title">Panditji AI Pro (Smart Match)</div>
+          <div class="brand-tagline">🟢 Natural Chat • Auto Buyer/Seller Filter</div>
         </div>
       </div>
       <div class="rating-badge">⭐ 4.4 (125+)</div>
@@ -76,22 +84,25 @@
   <div class="chat-box" id="chatBox">
     <div class="msg bot-msg">
       Namaste! 🙏 <b>Realty Pandit (Panditji AI Pro)</b> mein aapka swagat hai.<br><br>
-      Aap <b>"2 BHK"</b>, <b>"3 BHK"</b>, ya <b>"Photo dikhao"</b> likh kar hamari verified properties ki real photos, website aur Instagram reels dekh sakte hain!
+      Aap kisi bhi natural tarike se apni baat likh sakte hain — jaise:<br>
+      • <i>"Mujhe Vaishali mein 2 BHK chahiye 1.5 Cr tak, main Rahul hoon 9811xxxxxx"</i><br>
+      • <i>"Mujhe Sector 5 Vaishali ka apna 3 BHK floor bechna hai 1.60 Cr mein"</i><br><br>
+      Main aapki baat samajh kar turant sahi properties aur action card screen par dikha dunga!
     </div>
   </div>
 
-  <div class="typing" id="typingIndicator">Panditji AI typing...</div>
+  <div class="typing" id="typingIndicator">Panditji AI samajh raha hai...</div>
 
   <div class="quick-chips">
-    <div class="chip" onclick="sendQuick('Photo dikhao')">📸 Real Photos & Videos</div>
+    <div class="chip" onclick="sendQuick('Photo dikhao')">📸 Website & Insta</div>
     <div class="chip" onclick="sendQuick('2 BHK')">2 BHK Flats</div>
     <div class="chip" onclick="sendQuick('3 BHK')">3 BHK Flats</div>
-    <div class="chip" onclick="openBuyForm()">📅 Buy / Site Visit</div>
-    <div class="chip" onclick="openSellForm()">🏠 Sell Property</div>
+    <div class="chip" onclick="openBuyForm()">📅 Buy Form</div>
+    <div class="chip" onclick="openSellForm()">🏠 Sell Form</div>
   </div>
 
   <div class="input-area">
-    <input type="text" id="userInput" class="chat-in" placeholder="Search e.g. 2 BHK Vaishali..." onkeypress="if(event.key==='Enter') sendMessage()" />
+    <input type="text" id="userInput" class="chat-in" placeholder="Apni requirement ya property likhein..." onkeypress="if(event.key==='Enter') sendMessage()" />
     <button class="send-btn" onclick="sendMessage()">Send</button>
   </div>
   <div class="footer-note">Powered by Panditji AI • realtypandit.in</div>
@@ -113,7 +124,7 @@
     { bhk: "commercial", loc: "vaishali", type: "shop", name: "Mall Shop", rate: "₹2.09 Cr", area: "Vaishali, Ghaziabad" }
   ];
 
-  const SYSTEM_PROMPT = "You are Panditji AI Pro for Realty Pandit (realtypandit.in), founded by Sunny Sharma (+91 99999 92400). STRICT RULES: Only answer using our verified listings (Sector 62 Noida 2 BHK ₹1.1 Cr, Vaishali 2 BHK ₹1.54 Cr, Sector 5 Vaishali 3 BHK ₹1.54 Cr, Vasundhara 3 BHK House ₹2.35 Cr, Vaishali Mall Shop ₹2.09 Cr). Never invent properties or prices. For anything outside these listings, ask the user to contact Sunny Sharma at +91 99999 92400. Keep replies brief in Hinglish.";
+  const SYSTEM_PROMPT = "You are Panditji AI Pro for Realty Pandit (realtypandit.in), founded by Sunny Sharma (+91 99999 92400). Users (Buyers or Sellers) will speak in a natural, random, unsequenced flow across multiple messages. Extract their Role (Buyer/Seller), Name, Phone, Location, Property Type/BHK, and Budget/Demand across the conversation. STRICT RULES: 1) Only recommend our verified listings (Sector 62 Noida 2 BHK ₹1.1 Cr, Vaishali 2 BHK ₹1.54 Cr, Sector 5 Vaishali 3 BHK ₹1.54 Cr, Vasundhara 3 BHK House ₹2.35 Cr, Vaishali Mall Shop ₹2.09 Cr). Never invent fake properties or prices. For anything outside these listings, ask the user to contact Sunny Sharma at +91 99999 92400. 2) Keep replies short, natural, and helpful in Hinglish. 3) At the very end of your response, whenever you have identified a Buyer or Seller intent with at least one detail (like BHK, location, budget, name, or phone), append a hidden JSON tag on a new line in this exact format: <LEAD>{\"role\":\"Buyer or Seller\",\"name\":\"extracted or Not shared\",\"phone\":\"extracted or Not shared\",\"location\":\"extracted or Any\",\"property\":\"extracted or Flat\",\"budget\":\"extracted or Flexible\"}</LEAD>";
 
   let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
 
@@ -129,6 +140,54 @@
       div.innerHTML = clean;
     }
     chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function renderSmartSummary(lead) {
+    const chatBox = document.getElementById("chatBox");
+    const isSeller = (lead.role || "").toLowerCase().includes("sell");
+    const card = document.createElement("div");
+    card.className = "smart-summary" + (isSeller ? " smart-seller" : "");
+
+    const badge = document.createElement("div");
+    badge.className = "sum-badge";
+    badge.innerText = isSeller ? "🏠 FILTERED SELLER INVENTORY" : "🎯 FILTERED BUYER REQUIREMENT";
+
+    const rows = [
+      "• <b>Property:</b> " + (lead.property || "Flat") + " (" + (lead.location || "NCR") + ")",
+      "• <b>" + (isSeller ? "Demand Price" : "Budget") + ":</b> " + (lead.budget || "Flexible"),
+      "• <b>Contact:</b> " + (lead.name || "Guest") + " | " + (lead.phone || "Not shared")
+    ];
+
+    card.appendChild(badge);
+    rows.forEach(r => {
+      const d = document.createElement("div");
+      d.className = "sum-row";
+      d.innerHTML = r;
+      card.appendChild(d);
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "sum-actions";
+
+    const waBtn = document.createElement("button");
+    waBtn.className = "sum-btn";
+    waBtn.innerText = isSeller ? "📲 List with Sunny Sharma" : "📅 Book Visit / Connect";
+    waBtn.onclick = function() {
+      const title = isSeller ? "*NEW SELLER INVENTORY (AI FILTERED)*" : "*NEW BUYER LEAD (AI FILTERED)*";
+      const msg = "Namaste Sunny Sharma ji, " + title + "%0A• Role: " + encodeURIComponent(lead.role || "Buyer") + "%0A• Property: " + encodeURIComponent(lead.property || "Flat") + "%0A• Location: " + encodeURIComponent(lead.location || "Any") + "%0A• Price/Budget: " + encodeURIComponent(lead.budget || "Flexible") + "%0A• Name: " + encodeURIComponent(lead.name || "Not shared") + "%0A• Phone: " + encodeURIComponent(lead.phone || "Not shared");
+      window.open(WA_BASE + msg, "_blank");
+    };
+
+    const webBtn = document.createElement("a");
+    webBtn.className = "sum-btn sum-btn-sec";
+    webBtn.href = SITE_URL;
+    webBtn.target = "_blank";
+    webBtn.innerText = "🌐 View Site";
+
+    actions.append(waBtn, webBtn);
+    card.appendChild(actions);
+    chatBox.appendChild(card);
     chatBox.scrollTop = chatBox.scrollHeight;
   }
 
@@ -312,7 +371,9 @@
     if (!userText) return;
     appendMessage(userText, true);
     inputEl.value = "";
-        if (/(2\s*bhk|3\s*bhk|photo|video|reel|insta|website|dikhao|flat|property|shop|vaishali|vasundhara|noida)/i.test(userText)) { showPhotoCards(userText); return; }
+    const isCardOnly = /^(photo dikhao|2\s*bhk|3\s*bhk)$/i.test(userText);
+    showPhotoCards(userText);
+    if (isCardOnly) return;
 
     conversationHistory.push({ role: "user", content: userText });
     const typingEl = document.getElementById("typingIndicator");
@@ -326,9 +387,18 @@
       const data = await response.json();
       typingEl.style.display = "none";
       if (data && data.choices && data.choices.length > 0 && data.choices[0].message) {
-        const reply = data.choices[0].message.content;
+        let reply = data.choices[0].message.content;
         conversationHistory.push({ role: "assistant", content: reply });
-        appendMessage(reply, false);
+        let leadData = null;
+        const startTag = reply.indexOf("<LEAD>");
+        const endTag = reply.indexOf("</LEAD>");
+        if (startTag !== -1 && endTag !== -1) {
+          const jsonStr = reply.substring(startTag + 6, endTag).trim();
+          try { leadData = JSON.parse(jsonStr); } catch (e) {}
+          reply = (reply.substring(0, startTag) + reply.substring(endTag + 7)).trim();
+        }
+        if (reply) appendMessage(reply, false);
+        if (leadData) renderSmartSummary(leadData);
       } else {
         appendMessage("Zyada jankari ke liye realtypandit.in dekhein ya Sunny Sharma ji (+91 99999 92400) se baat karein.", false);
       }
