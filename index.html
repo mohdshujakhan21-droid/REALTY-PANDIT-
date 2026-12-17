@@ -141,3 +141,13 @@
           conversationHistory.push({ role: "assistant", content: reply });
           appendMessage(reply, false);
         } else {
+          appendMessage("Maaf kijiyega, abhi network issue hai. Kripya seedha Sunny Sharma ji ko +91 99999 92400 par call ya WhatsApp karein.", false);
+        }
+      } catch (err) {
+        typingEl.style.display = "none";
+        appendMessage("Connection error. Aap seedha Sunny Sharma ji ko +91 99999 92400 par call kar sakte hain.", false);
+      }
+    }
+  </script>
+</body>
+</html>
