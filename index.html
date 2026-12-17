@@ -390,18 +390,15 @@
         let reply = data.choices[0].message.content;
         conversationHistory.push({ role: "assistant", content: reply });
         let leadData = null;
-        const startTag = reply.indexOf("<LEAD>");
-        const endTag = reply.indexOf("</LEAD>");
-        if (startTag !== -1 && endTag !== -1) {
-          const jsonStr = reply.substring(startTag + 6, endTag).trim();
-          try { leadData = JSON.parse(jsonStr); } catch (e) {}
-          reply = (reply.substring(0, startTag) + reply.substring(endTag + 7)).trim();
+      
+        const match = reply.match(/<lead>([\s\S]*?)<\/lead>/i);
+        if (match) {
+          try { leadData = JSON.parse(match[1].replace(/\n/g, " ").trim()); } catch (e) {}
+          reply = reply.replace(/<lead>[\s\S]*?<\/lead>/gi, "").trim();
         }
         if (reply) appendMessage(reply, false);
         if (leadData) renderSmartSummary(leadData);
-      } else {
-        appendMessage("Zyada jankari ke liye realtypandit.in dekhein ya Sunny Sharma ji (+91 99999 92400) se baat karein.", false);
-      }
+
     } catch (err) {
       typingEl.style.display = "none";
       appendMessage("Direct call ke liye Sunny Sharma ji (+91 99999 92400) se sampark karein.", false);
