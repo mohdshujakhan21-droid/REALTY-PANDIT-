@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Realty Pandit | Panditji AI Pro Property Assistant</title>
+  <title>Realty Pandit | Panditji AI Pro (Buy, Sell, Photos & Videos)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: radial-gradient(circle at top, #1e293b, #090d16); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
-    .chat-container { width: 100%; max-width: 500px; background: #fff; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); overflow: hidden; display: flex; flex-direction: column; height: 93vh; max-height: 800px; }
-    .header { background: linear-gradient(135deg, #0b132b, #1c2541 55%, #991b1b); color: #fff; padding: 15px 16px; }
+    .chat-container { width: 100%; max-width: 500px; background: #fff; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); overflow: hidden; display: flex; flex-direction: column; height: 94vh; max-height: 820px; }
+    .header { background: linear-gradient(135deg, #0b132b, #1c2541 55%, #991b1b); color: #fff; padding: 14px 16px; }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .brand-wrap { display: flex; align-items: center; gap: 10px; }
     .logo-box { background: #dc2626; color: #fff; font-weight: 800; font-size: 12px; padding: 6px 8px; border-radius: 8px; line-height: 1.1; text-align: center; }
     .brand-title { font-size: 17px; font-weight: 700; }
     .brand-tagline { font-size: 11px; color: #fde047; margin-top: 2px; }
     .rating-badge { background: rgba(255,255,255,0.16); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
-    .brand-sub { font-size: 11.5px; color: #cbd5e1; margin-top: 6px; }
-    .action-buttons { display: flex; gap: 8px; margin-top: 10px; }
-    .btn { flex: 1; text-align: center; padding: 8px 6px; border-radius: 9px; font-size: 12px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+    .action-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .btn { text-align: center; padding: 8px 4px; border-radius: 9px; font-size: 11.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
     .btn-call { background: #fff; color: #0f172a; }
-    .btn-visit { background: #22c55e; color: #fff; }
+    .btn-buy { background: #22c55e; color: #fff; }
+    .btn-sell { background: #2563eb; color: #fff; }
     .btn-calc { background: #f59e0b; color: #0f172a; }
     .chat-box { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f1f5f9; }
     .msg { max-width: 86%; padding: 10px 14px; border-radius: 15px; font-size: 13.8px; line-height: 1.45; word-wrap: break-word; }
@@ -30,6 +30,16 @@
     .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
     .tool-input { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; }
     .tool-submit { width: 100%; padding: 8px; background: #16a34a; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .sell-submit { background: #2563eb; }
+    .prop-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; overflow: hidden; max-width: 88%; align-self: flex-start; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .prop-img { width: 100%; height: 145px; object-fit: cover; display: block; background: #e2e8f0; }
+    .prop-body { padding: 10px 12px; }
+    .prop-name { font-size: 14px; font-weight: 700; color: #0f172a; }
+    .prop-meta { font-size: 12px; color: #475569; margin: 3px 0 8px; }
+    .prop-links { display: flex; gap: 6px; }
+    .prop-btn { flex: 1; text-align: center; padding: 6px; border-radius: 7px; font-size: 11.5px; font-weight: 700; text-decoration: none; }
+    .pb-vid { background: #dc2626; color: #fff; }
+    .pb-web { background: #0f172a; color: #fff; }
     .calc-res { margin-top: 7px; font-size: 12.5px; font-weight: 600; color: #1e3a8a; background: #eff6ff; padding: 6px 10px; border-radius: 7px; }
     .quick-chips { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #fff; border-top: 1px solid #e2e8f0; }
     .chip { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 6px 11px; border-radius: 18px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
@@ -47,38 +57,38 @@
         <div class="brand-wrap">
           <div class="logo-box">REALTY<br>PANDIT</div>
           <div>
-            <div class="brand-title">Panditji AI Pro Assistant</div>
-            <div class="brand-tagline">🟢 Online 24/7 • 500+ Verified Properties</div>
+            <div class="brand-title">Panditji AI Pro (Buy & Sell)</div>
+            <div class="brand-tagline">🟢 Online 24/7 • Photos, Videos & Leads</div>
           </div>
         </div>
-        <div class="rating-badge">⭐ 4.4 (125+ Reviews)</div>
+        <div class="rating-badge">⭐ 4.4 (125+)</div>
       </div>
-      <div class="brand-sub">📍 Plot No. 598, Sector 4, Vaishali, Ghaziabad • NCR & Pan-India</div>
       <div class="action-buttons">
-        <a href="tel:+919999992400" class="btn btn-call">📞 Call Sunny</a>
-        <button class="btn btn-visit" onclick="openVisitForm()">📅 Book Visit</button>
-        <button class="btn btn-calc" onclick="openCalcTool()">🧮 EMI & Area</button>
+        <a href="tel:+919999992400" class="btn btn-call">📞 Call</a>
+        <button class="btn btn-buy" onclick="openBuyForm()">📅 Buy/Visit</button>
+        <button class="btn btn-sell" onclick="openSellForm()">🏠 Sell Prop</button>
+        <button class="btn btn-calc" onclick="openCalcTool()">🧮 EMI/Area</button>
       </div>
     </div>
 
     <div class="chat-box" id="chatBox">
       <div class="msg bot-msg">
         Namaste! 🙏 <b>Realty Pandit (Panditji AI Pro)</b> mein aapka swagat hai.<br><br>
-        Main aapka 24/7 AI Sales Advisor hoon. Hum <b>Vaishali, Vasundhara, Noida Sector 62, Gurgaon</b> aur poore NCR mein Verified Flats, Builder Floors, Houses aur Commercial Shops mein deal karte hain.<br><br>
-        Aap niche diye gaye buttons se <b>Site Visit Book</b> ya <b>EMI/Area Calculate</b> bhi kar sakte hain!
+        Yahan aap <b>Property Buy/Rent</b> kar sakte hain, apni <b>Property Sell (List)</b> kar sakte hain, aur hamari website ki <b>Photos & Videos</b> bhi direct chat mein dekh sakte hain.<br><br>
+        Bataiye, aap <b>Buy</b> karna chahte hain, <b>Sell</b> karna chahte hain, ya kisi property ki <b>Photo/Video</b> dekhni hai?
       </div>
     </div>
     <div class="typing" id="typingIndicator">Panditji AI typing...</div>
 
     <div class="quick-chips">
-      <div class="chip" onclick="sendQuick('Vaishali mein builder floors aur flats ke exact rates bataiye')">Vaishali Rates</div>
-      <div class="chip" onclick="sendQuick('Vasundhara aur Noida Sector 62 ke flats/houses dikhao')">Vasundhara & Noida</div>
-      <div class="chip" onclick="sendQuick('Mahagun Metro Mall commercial shop details chahiye')">Commercial Shop</div>
-      <div class="chip" onclick="openVisitForm()">📅 Book Free Site Visit</div>
+      <div class="chip" onclick="sendQuick('Vaishali properties ki photo aur video dikhao')">📸 Vaishali Photos/Videos</div>
+      <div class="chip" onclick="sendQuick('Vasundhara aur Noida 62 flats ki photo dikhao')">📸 Vasundhara/Noida</div>
+      <div class="chip" onclick="openBuyForm()">📅 Buy / Site Visit</div>
+      <div class="chip" onclick="openSellForm()">🏠 Sell Your Property</div>
     </div>
 
     <div class="input-area">
-      <input type="text" id="userInput" class="chat-in" placeholder="Panditji se poochein (e.g., 2BHK or 3BHK rate)..." onkeypress="if(event.key==='Enter') sendMessage()" />
+      <input type="text" id="userInput" class="chat-in" placeholder="Poochein ya likhein 'photo dikhao'..." onkeypress="if(event.key==='Enter') sendMessage()" />
       <button class="send-btn" onclick="sendMessage()">Send</button>
     </div>
     <div class="footer-note">Powered by Panditji AI • realtypandit.in</div>
@@ -89,8 +99,17 @@
     const k2 = "7bY2FkstFDp2edLeUAXDpQ90";
     const API_KEY = k1 + k2;
     const API_URL = ["https", "://api.", "groq", ".com/openai/v1/chat/completions"].join("");
+    const WA_BASE = ["https", "://wa.me/", "919999992400?text="].join("");
+    const WEB_URL = ["https", "://realtypandit", ".in"].join("");
 
-    const SYSTEM_PROMPT = "You are Panditji AI Pro, the official 24/7 AI Sales & Property Assistant for Realty Pandit (realtypandit.in), founded by Mr. Sunny Sharma with 12+ years of real estate expertise. Office Address: Plot No. 598, Ground Floor, Sector 4, Vaishali, Ghaziabad, UP 201010. Contact: Direct Mobile & WhatsApp +91 99999 92400 (Sunny Sharma), Helpline +91 93100 16361, Email info@realtypandit.in. Highlights: 500+ Verified Properties, 50+ Locations across Delhi-NCR & India, 1000+ Happy Clients, Zero Brokerage options, Legal & RERA Assistance, Home Loans, EMI Calculator, Area Converter. Featured Properties & Exact Rates: 1) Vasundhara Houses (Sector 1, Vasundhara, Ghaziabad): 3 BHK Independent House For Sale at Rs 2.35 Cr. 2) Pmo Apartments (Sector 62, Noida): 2 BHK Flat, 1170 sq.ft. at Rs 1.10 Cr. 3) Garden Apartments (Vaishali, Ghaziabad): 2 BHK Independent Floor, 90 sq.m., 2 Baths at Rs 1.54 Cr. 4) Mahagun Metro Mall (Sector 3F, Vaishali): Commercial Shop, 768 sq.ft., 3 Floors at Rs 2.09 Cr. 5) Sector 5, Vaishali: 3 BHK Independent Floor, 112 sq.m., 2 Baths at Rs 1.54 Cr. 6) Sector 3A, Vaishali: 3 BHK Independent Floor, 1600 sq.ft., 3 Baths at Rs 2.20 Cr. 7) Green View Apartment (Vasundhara): 2 BHK Flat, 950 sq.ft., 2 Baths at Rs 1.00 Cr. Instructions: Act like a smart real estate advisor. Reply concisely in Hinglish or English matching the user. Always ask if they are looking for self-use or investment, and encourage clicking 'Book Visit' or calling Sunny Sharma at +91 99999 92400.";
+    const MEDIA_CATALOG = [
+      { key: "vaishali", title: "Vaishali 2BHK & 3BHK Builder Floors", price: "₹1.54 Cr – ₹2.20 Cr • Sector 3A & 5, Vaishali", img: "https://unsplash.com", vid: WEB_URL, web: WEB_URL },
+      { key: "vasundhara", title: "Vasundhara 3BHK House & 2BHK Flat", price: "₹1.00 Cr – ₹2.35 Cr • Sector 1, Vasundhara", img: "https://unsplash.com", vid: WEB_URL, web: WEB_URL },
+      { key: "noida", title: "Pmo Apartments 2BHK (1170 sq.ft.)", price: "₹1.10 Cr • Sector 62, Noida", img: "https://unsplash.com", vid: WEB_URL, web: WEB_URL },
+      { key: "shop", title: "Mahagun Metro Mall Commercial Shop", price: "₹2.09 Cr • 768 sq.ft., Sector 3F Vaishali", img: "https://unsplash.com", vid: WEB_URL, web: WEB_URL }
+    ];
+
+    const SYSTEM_PROMPT = "You are Panditji AI Pro for Realty Pandit (realtypandit.in), founded by Mr. Sunny Sharma (Plot No. 598, Sector 4, Vaishali, Ghaziabad, Phone/WhatsApp +91 99999 92400). You handle BOTH Buying/Renting (Output) and Selling/Listing properties (Input), plus showing property Photos & Videos from realtypandit.in. Exact Inventory: 1) Vasundhara Houses (Sec 1 Vasundhara): 3BHK House Rs 2.35 Cr. 2) Pmo Apartments (Sec 62 Noida): 2BHK 1170 sqft Rs 1.10 Cr. 3) Garden Apartments (Vaishali): 2BHK 90 sqm Rs 1.54 Cr. 4) Mahagun Metro Mall (Sec 3F Vaishali): Commercial Shop 768 sqft Rs 2.09 Cr. 5) Sec 5 Vaishali: 3BHK Floor 112 sqm Rs 1.54 Cr. 6) Sec 3A Vaishali: 3BHK Floor 1600 sqft Rs 2.20 Cr. 7) Green View Apartment (Vasundhara): 2BHK 950 sqft Rs 1.00 Cr. Instructions: Reply concisely in Hinglish or English. If user wants to buy, guide them to click 'Buy/Visit'. If user wants to sell their property, guide them to click 'Sell Prop' button to submit details directly to Sunny Sharma.";
 
     let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
 
@@ -105,44 +124,59 @@
       appendHTML('<div class="msg ' + cls + '">' + text.replace(/\n/g, "<br>") + '</div>');
     }
 
-    function openVisitForm() {
-      const id = "vf_" + Date.now();
-      appendHTML('<div class="tool-card" id="' + id + '"><div class="tool-title"><span>📅 Book Free Site Visit</span><span style="color:#16a34a;">Instant WhatsApp Lead</span></div><div class="tool-grid"><input class="tool-input" id="n_' + id + '" placeholder="Aapka Naam *" /><input class="tool-input" id="p_' + id + '" placeholder="Mobile Number *" /><input class="tool-input" id="l_' + id + '" placeholder="Location (e.g. Vaishali)" /><input class="tool-input" id="b_' + id + '" placeholder="Budget (e.g. 1.5 Cr)" /></div><button class="tool-submit" onclick="submitLead(\'' + id + '\')">Send Lead to Sunny Sharma (WhatsApp)</button></div>');
+    function checkAndShowMedia(query) {
+      const q = query.toLowerCase();
+      if (q.includes("photo") || q.includes("video") || q.includes("pic") || q.includes("image") || q.includes("dikhao")) {
+        let matched = MEDIA_CATALOG.filter(m => q.includes(m.key));
+        if (matched.length === 0) matched = MEDIA_CATALOG.slice(0, 2);
+        matched.forEach(m => {
+          appendHTML('<div class="prop-card"><img class="prop-img" src="' + m.img + '" alt="Property" /><div class="prop-body"><div class="prop-name">' + m.title + '</div><div class="prop-meta">' + m.price + '</div><div class="prop-links"><a href="' + m.vid + '" target="_blank" class="prop-btn pb-vid">🎥 Watch Video</a><a href="' + m.web + '" target="_blank" class="prop-btn pb-web">🌐 View Photos</a></div></div></div>');
+        });
+      }
     }
 
-        function submitLead(id) {
-      const n = document.getElementById("n_" + id).value.trim() || "Client";
-      const p = document.getElementById("p_" + id).value.trim() || "Not shared";
-      const l = document.getElementById("l_" + id).value.trim() || "NCR";
-      const b = document.getElementById("b_" + id).value.trim() || "Flexible";
-      const msg = "Namaste Sunny Sharma ji, *New Site Visit Lead (Panditji AI)*:%0A• Name: " + encodeURIComponent(n) + "%0A• Phone: " + encodeURIComponent(p) + "%0A• Location: " + encodeURIComponent(l) + "%0A• Budget: " + encodeURIComponent(b);
+    function openBuyForm() {
+      const id = "bf_" + Date.now();
+      appendHTML('<div class="tool-card"><div class="tool-title"><span>📅 Buy / Book Site Visit</span><span style="color:#16a34a;">Buyer Lead</span></div><div class="tool-grid"><input class="tool-input" id="bn_' + id + '" placeholder="Aapka Naam *" /><input class="tool-input" id="bp_' + id + '" placeholder="Mobile Number *" /><input class="tool-input" id="bl_' + id + '" placeholder="Location / BHK" /><input class="tool-input" id="bb_' + id + '" placeholder="Budget (e.g. 1.5 Cr)" /></div><button class="tool-submit" onclick="sendBuy(\'' + id + '\')">Send Buy Inquiry on WhatsApp</button></div>');
+    }
+
+    function sendBuy(id) {
+      const n = document.getElementById("bn_" + id).value.trim() || "Buyer";
+      const p = document.getElementById("bp_" + id).value.trim() || "N/A";
+      const l = document.getElementById("bl_" + id).value.trim() || "NCR";
+      const b = document.getElementById("bb_" + id).value.trim() || "Flexible";
+      const msg = "Namaste Sunny Sharma ji, *NEW BUYER / SITE VISIT LEAD*:%0A• Name: " + encodeURIComponent(n) + "%0A• Phone: " + encodeURIComponent(p) + "%0A• Requirement: " + encodeURIComponent(l) + "%0A• Budget: " + encodeURIComponent(b);
+      window.open(WA_BASE + msg, "_blank");
+    }
+
+    function openSellForm() {
+      const id = "sf_" + Date.now();
+      appendHTML('<div class="tool-card"><div class="tool-title"><span>🏠 Sell / List Your Property</span><span style="color:#2563eb;">Seller Lead</span></div><div class="tool-grid"><input class="tool-input" id="sn_' + id + '" placeholder="Owner Name *" /><input class="tool-input" id="sp_' + id + '" placeholder="Mobile Number *" /><input class="tool-input" id="sl_' + id + '" placeholder="Property Location & Size *" /><input class="tool-input" id="sb_' + id + '" placeholder="Demand Price (e.g. 1.8 Cr)" /></div><button class="tool-submit sell-submit" onclick="sendSell(\'' + id + '\')">Submit Property to Sunny Sharma</button></div>');
+    }
+
+    function sendSell(id) {
+      const n = document.getElementById("sn_" + id).value.trim() || "Seller";
+      const p = document.getElementById("sp_" + id).value.trim() || "N/A";
+      const l = document.getElementById("sl_" + id).value.trim() || "NCR";
+      const b = document.getElementById("sb_" + id).value.trim() || "On Call";
+      const msg = "Namaste Sunny Sharma ji, *NEW PROPERTY FOR SALE (SELLER)*:%0A• Owner: " + encodeURIComponent(n) + "%0A• Phone: " + encodeURIComponent(p) + "%0A• Property: " + encodeURIComponent(l) + "%0A• Demand Price: " + encodeURIComponent(b);
       window.open(WA_BASE + msg, "_blank");
     }
 
     function openCalcTool() {
       const id = "ca_" + Date.now();
-      const box = document.createElement("div");
-      box.className = "tool-card";
-      box.innerHTML = '<div class="tool-title"><span>🧮 EMI & Area Converter</span></div>' +
-        '<div class="tool-grid">' +
-        '<input class="tool-input" type="number" id="amt_' + id + '" placeholder="Loan (Lakhs e.g. 50)" oninput="calcEMI(\'' + id + '\')" />' +
-        '<input class="tool-input" type="number" id="sqm_' + id + '" placeholder="Area (Sq. Meter)" oninput="convArea(\'' + id + '\')" />' +
-        '</div><div class="calc-res" id="res_' + id + '">Upar Loan (Lakhs) ya Sq. Meter likhein...</div>';
-      document.getElementById("chatBox").appendChild(box);
-      document.getElementById("chatBox").scrollTop = document.getElementById("chatBox").scrollHeight;
+      appendHTML('<div class="tool-card"><div class="tool-title"><span>🧮 EMI & Area Converter</span></div><div class="tool-grid"><input class="tool-input" type="number" id="amt_' + id + '" placeholder="Loan (Lakhs e.g. 80)" oninput="calcEMI(\'' + id + '\')" /><input class="tool-input" type="number" id="sqm_' + id + '" placeholder="Area (Sq. Meter)" oninput="convArea(\'' + id + '\')" /></div><div class="calc-res" id="res_' + id + '">Upar Loan (Lakhs) ya Sq. Meter likhein...</div></div>');
     }
 
     function calcEMI(id) {
       const l = parseFloat(document.getElementById("amt_" + id).value) || 0;
       const emi = Math.round((l * 100000 * 0.00729 * Math.pow(1.00729, 240)) / (Math.pow(1.00729, 240) - 1));
-      document.getElementById("res_" + id).innerText = l > 0 ? "Est. EMI (20 Yrs @ 8.75%): ₹" + emi.toLocaleString("en-IN") + "/mo" : "Enter valid amount";
+      document.getElementById("res_" + id).innerText = l > 0 ? "EMI (20 Yrs @ 8.75%): ₹" + emi.toLocaleString("en-IN") + "/mo" : "Enter valid amount";
     }
 
     function convArea(id) {
       const m = parseFloat(document.getElementById("sqm_" + id).value) || 0;
-      const gaj = (m * 1.19599).toFixed(1);
-      const sqft = Math.round(m * 10.7639);
-      document.getElementById("res_" + id).innerText = m > 0 ? m + " Sq. Mtr = " + gaj + " Gaj (" + sqft + " Sq. Ft.)" : "Enter valid area";
+      document.getElementById("res_" + id).innerText = m > 0 ? m + " Sq. Mtr = " + (m * 1.19599).toFixed(1) + " Gaj (" + Math.round(m * 10.7639) + " Sq. Ft.)" : "Enter valid area";
     }
 
     function sendQuick(text) {
@@ -156,6 +190,7 @@
       if (!userText) return;
       appendMessage(userText, true);
       inputEl.value = "";
+      checkAndShowMedia(userText);
       conversationHistory.push({ role: "user", content: userText });
       const typingEl = document.getElementById("typingIndicator");
       typingEl.style.display = "block";
@@ -172,11 +207,11 @@
           conversationHistory.push({ role: "assistant", content: reply });
           appendMessage(reply, false);
         } else {
-          appendMessage("Network busy. Please call Sunny Sharma at +91 99999 92400.", false);
+          appendMessage("Network busy. Call Sunny Sharma at +91 99999 92400.", false);
         }
       } catch (err) {
         typingEl.style.display = "none";
-        appendMessage("Connection error. Call Sunny Sharma at +91 99999 92400.", false);
+        appendMessage("Connection error. Call +91 99999 92400.", false);
       }
     }
   </script>
