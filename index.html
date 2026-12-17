@@ -368,7 +368,8 @@
     if (!userText) return;
     appendMessage(userText, true);
     inputEl.value = "";
-    const isCardOnly = /^(photo dikhao|2\s*bhk|3\s*bhk)$/i.test(userText);
+        const isCardOnly = ["photo dikhao", "2 bhk", "2bhk", "3 bhk", "3bhk"].includes(userText.toLowerCase());
+
     showPhotoCards(userText);
     if (isCardOnly) return;
 
