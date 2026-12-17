@@ -100,15 +100,18 @@
     const WA_BASE = ["https", "://wa.me/", "919999992400?text="].join("");
     const SITE_URL = ["https", "://realtypandit", ".in"].join("");
 
-    const INVENTORY = [
-      { bhk: "2bhk", loc: "vaishali", type: "flat", title: "Garden Apartments — 2 BHK Floor", details: "90 Sq. Meter | 2 Baths | Ready to Move", price: "₹1.54 Cr", location: "Vaishali, Ghaziabad", web: SITE_URL },
-      { bhk: "3bhk", loc: "vaishali", type: "flat", title: "Sector 5 Vaishali — 3 BHK Floor", details: "112 Sq. Meter | 2 Baths | Prime Location", price: "₹1.54 Cr", location: "Sector 5, Vaishali", web: SITE_URL },
-      { bhk: "3bhk", loc: "vaishali", type: "flat", title: "Sector 3A Vaishali — 3 BHK Luxury Floor", details: "1,600 Sq. Ft. | 3 Baths | Spacious", price: "₹2.20 Cr", location: "Sector 3A, Vaishali", web: SITE_URL },
-      { bhk: "3bhk", loc: "vasundhara", type: "house", title: "Vasundhara Houses — 3 BHK House", details: "Independent House | Sector 1", price: "₹2.35 Cr", location: "Sector 1, Vasundhara", web: SITE_URL },
-      { bhk: "2bhk", loc: "vasundhara", type: "flat", title: "Green View Apartment — 2 BHK Flat", details: "950 Sq. Ft. | 2 Baths | Gated Society", price: "₹1.00 Cr", location: "Vasundhara, Ghaziabad", web: SITE_URL },
-      { bhk: "2bhk", loc: "noida", type: "flat", title: "Pmo Apartments — 2 BHK Flat", details: "1,170 Sq. Ft. | Near Metro & IT Hub", price: "₹1.10 Cr", location: "Sector 62, Noida", web: SITE_URL },
-      { bhk: "commercial", loc: "vaishali", type: "shop", title: "Mahagun Metro Mall — Commercial Shop", details: "768 Sq. Ft. | 3 Floors | High Footfall", price: "₹2.09 Cr", location: "Sector 3F, Vaishali", web: SITE_URL }
-    ];
+    const INSTA_URL = ["https", "://www.instagram", ".com/"].join("");
+
+const INVENTORY = [
+  { bhk: "2bhk", loc: "vaishali", type: "flat", title: "Garden Apartments - 2 BHK Floor", price: "₹1.54 Cr", details: "90 Sq. Meter | Vaishali", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL },
+  { bhk: "3bhk", loc: "vaishali", type: "flat", title: "Sector 5 Vaishali - 3 BHK Floor", price: "₹1.54 Cr", details: "112 Sq. Meter | Vaishali", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL },
+  { bhk: "3bhk", loc: "vaishali", type: "flat", title: "Sector 3A Vaishali - 3 BHK Luxury Floor", price: "₹2.20 Cr", details: "1,600 Sq. Ft. | Vaishali", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL },
+  { bhk: "3bhk", loc: "vasundhara", type: "house", title: "Vasundhara Houses - 3 BHK House", price: "₹1.85 Cr", details: "Independent House | Vasundhara", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL },
+  { bhk: "2bhk", loc: "vasundhara", type: "flat", title: "Green View Apartment - 2 BHK Flat", price: "₹95 Lac", details: "950 Sq. Ft. | Vasundhara", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL },
+  { bhk: "2bhk", loc: "noida", type: "flat", title: "Pmo Apartments - 2 BHK Flat", price: "₹1.10 Cr", details: "1,170 Sq. Ft. | Sec 62 Noida", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL },
+  { bhk: "commercial", loc: "vaishali", type: "shop", title: "Mahagun Metro Mall - Commercial Shop", price: "₹2.09 Cr", details: "768 Sq. Ft. | Vaishali", img: "https://unsplash.com", web: SITE_URL, insta: INSTA_URL }
+];
+
     const SYSTEM_PROMPT = "You are Panditji AI Pro for Realty Pandit (realtypandit.in), founded by Sunny Sharma (Plot No. 598, Sector 4, Vaishali, Ghaziabad | Phone/WhatsApp: +91 99999 92400). STRICT RULES: 1) ONLY share details from this exact website inventory: [A] Garden Apartments Vaishali: 2 BHK Floor, 90 sqm, 2 Baths, Rs 1.54 Cr. [B] Sector 5 Vaishali: 3 BHK Floor, 112 sqm, 2 Baths, Rs 1.54 Cr. [C] Sector 3A Vaishali: 3 BHK Floor, 1600 sqft, 3 Baths, Rs 2.20 Cr. [D] Vasundhara Houses Sec 1: 3 BHK Independent House, Rs 2.35 Cr. [E] Green View Apartment Vasundhara: 2 BHK Flat, 950 sqft, 2 Baths, Rs 1.00 Cr. [F] Pmo Apartments Sec 62 Noida: 2 BHK Flat, 1170 sqft, Rs 1.10 Cr. [G] Mahagun Metro Mall Sec 3F Vaishali: Commercial Shop, 768 sqft, 3 Floors, Rs 2.09 Cr. 2) FILTER STRICTLY: If user asks for '2 BHK Vaishali', ONLY show [A]. If '3 BHK Vaishali', ONLY show [B] and [C]. Never show unrelated properties. 3) NO FAKE INFO: If user asks for any property, BHK, rental, or location NOT listed above, DO NOT guess or invent rates. Reply strictly: 'Yeh specific property abhi hamari website par listed nahi hai. Exact availability ke liye seedha Sunny Sharma ji ko +91 99999 92400 par call ya WhatsApp karein.' 4) Include https://realtypandit.in for photos/videos.";
 
     let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
@@ -141,7 +144,7 @@ function showFilteredCards(query) {
   const locNoida = raw.includes("noida") || raw.includes("62");
   if (!(wantAllMedia || want2 || want3 || wantShop || wantHouse || locVaishali || locVasundhara || locNoida)) return;
 
-  const results = INVENTORY.filter(item => {
+    const results = INVENTORY.filter(item => {
     if (wantAllMedia) return true;
     if (want2 && item.bhk !== "2bhk") return false;
     if (want3 && item.bhk !== "3bhk") return false;
@@ -153,38 +156,62 @@ function showFilteredCards(query) {
     return true;
   });
 
-      const chatBox = document.getElementById("chatBox");
-      results.forEach(m => {
-        const card = document.createElement("div");
-        card.className = "prop-card";
+  const chatBox = document.getElementById("chatBox");
+  results.forEach(m => {
 
-        const title = document.createElement("div");
-        title.className = "prop-name";
-        title.innerText = m.title;
+    const pic = document.createElement("img");
+    pic.src = m.img;
+    pic.style.width = "100%";
+    pic.style.height = "130px";
+    pic.style.objectFit = "cover";
+    pic.style.borderRadius = "10px";
+    pic.style.marginBottom = "8px";
 
-        const meta = document.createElement("div");
-        meta.className = "prop-meta";
-        meta.innerText = "Price: " + m.price + " • " + m.location + " | " + m.details;
+    const title = document.createElement("div");
+    title.className = "prop-name";
+    title.innerText = m.title;
 
-        const links = document.createElement("div");
-        links.className = "prop-links";
+    const meta = document.createElement("div");
+    meta.className = "prop-meta";
+    meta.innerText = "Price: " + m.price + " • " + m.details;
 
-        const a = document.createElement("a");
-        a.className = "prop-btn pb-vid";
-        a.href = m.web;
-        a.target = "_blank";
-        a.innerText = "📸 Photos & Videos";
+    const links = document.createElement("div");
+    links.className = "prop-links";
+    links.style.flexWrap = "wrap";
 
-        const btn = document.createElement("button");
-        btn.className = "prop-btn pb-web";
-        btn.style.border = "none";
-        btn.style.cursor = "pointer";
-        btn.innerText = "📅 Book Visit";
-        btn.onclick = openBuyForm;
+    const aWeb = document.createElement("a");
+    aWeb.className = "prop-btn pb-vid";
+    aWeb.href = m.web;
+    aWeb.target = "_blank";
+    aWeb.innerText = "🌐 Website";
 
-        links.appendChild(a);
-        links.appendChild(btn);
-        card.appendChild(title);
+    const aInsta = document.createElement("a");
+    aInsta.className = "prop-btn";
+    aInsta.style.background = "#e1306c";
+    aInsta.style.color = "#fff";
+    aInsta.href = m.insta;
+    aInsta.target = "_blank";
+    aInsta.innerText = "🎬 Insta Reels";
+
+    const btn = document.createElement("button");
+    btn.className = "prop-btn pb-web";
+    btn.style.border = "none";
+    btn.style.cursor = "pointer";
+    btn.innerText = "📅 Book Visit";
+    btn.onclick = openBuyForm;
+
+    links.appendChild(aWeb);
+    links.appendChild(aInsta);
+    links.appendChild(btn);
+    card.appendChild(pic);
+    card.appendChild(title);
+    card.appendChild(meta);
+    card.appendChild(links);
+    chatBox.appendChild(card);
+  });
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
         card.appendChild(meta);
         card.appendChild(links);
         chatBox.appendChild(card);
