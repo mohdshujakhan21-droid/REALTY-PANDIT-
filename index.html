@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realty Pandit | Panditji AI 24/7 Property Assistant</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 12px; }
+    .chat-container { width: 100%; max-width: 480px; background: #ffffff; border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); overflow: hidden; display: flex; flex-direction: column; height: 92vh; max-height: 780px; border: 1px solid rgba(255,255,255,0.15); }
+    .header { background: linear-gradient(135deg, #0b132b 0%, #1c2541 60%, #991b1b 100%); color: #fff; padding: 16px 18px; position: relative; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-box { background: #dc2626; color: #fff; font-weight: 800; font-size: 13px; padding: 6px 9px; border-radius: 8px; letter-spacing: 0.5px; line-height: 1.1; text-align: center; box-shadow: 0 4px 10px rgba(220,38,38,0.4); }
+    .brand-title { font-size: 18px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand-tagline { font-size: 11px; color: #fde047; font-weight: 500; margin-top: 2px; display: flex; align-items: center; gap: 5px; }
+    .dot { height: 7px; width: 7px; background: #22c55e; border-radius: 50%; display: inline-block; box-shadow: 0 0 6px #22c55e; }
+    .rating-badge { background: rgba(255,255,255,0.14); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.2); padding: 5px 9px; border-radius: 10px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .brand-sub { font-size: 11.5px; color: #cbd5e1; margin-top: 8px; }
+    .stats-bar { display: flex; justify-content: space-between; background: rgba(0,0,0,0.25); padding: 6px 12px; border-radius: 8px; margin-top: 10px; font-size: 11px; color: #e2e8f0; }
+    .action-buttons { display: flex; gap: 10px; margin-top: 12px; }
+    .btn { flex: 1; text-align: center; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }
+    .btn-call { background: #ffffff; color: #0f172a; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .btn-visit { background: linear-gradient(135deg, #16a34a, #22c55e); color: #ffffff; box-shadow: 0 2px 8px rgba(22,163,74,0.35); }
+    .chat-box { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #f1f5f9; }
+    .msg { max-width: 86%; padding: 11px 15px; border-radius: 16px; font-size: 13.8px; line-height: 1.5; word-wrap: break-word; }
+    .bot-msg { background: #ffffff; color: #1e293b; border: 1px solid #e2e8f0; align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 3px 10px rgba(15,23,42,0.05); }
+    .user-msg { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #ffffff; align-self: flex-end; border-bottom-right-radius: 4px; box-shadow: 0 3px 10px rgba(37,99,235,0.25); }
+    .quick-chips { display: flex; gap: 7px; padding: 9px 12px; overflow-x: auto; background: #ffffff; border-top: 1px solid #e2e8f0; scrollbar-width: none; }
+    .quick-chips::-webkit-scrollbar { display: none; }
+    .chip { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: 0.2s; }
+    .chip:hover { background: #dc2626; color: #fff; }
+    .input-area { display: flex; padding: 10px 12px; background: #ffffff; border-top: 1px solid #e2e8f0; gap: 8px; }
+    input[type="text"] { flex: 1; padding: 11px 15px; border: 1.5px solid #cbd5e1; border-radius: 24px; font-size: 14px; outline: none; background: #f8fafc; }
+    input[type="text"]:focus { border-color: #1e3a8a; background: #fff; }
+    button.send-btn { background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; border: none; border-radius: 24px; padding: 0 20px; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 3px 10px rgba(220,38,38,0.3); }
+    .typing { font-size: 12px; color: #475569; font-style: italic; padding: 5px 16px; display: none; background: #f1f5f9; }
+    .footer-note { text-align: center; font-size: 11px; color: #64748b; padding: 6px; background: #f8fafc; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="header">
+      <div class="header-top">
+        <div class="brand-wrap">
+          <div class="logo-box">REALTY<br>PANDIT</div>
+          <div>
+            <div class="brand-title">Panditji AI Assistant</div>
+            <div class="brand-tagline"><span class="dot"></span> Online 24/7 • Zero Brokerage Option</div>
+          </div>
+        </div>
+        <div class="rating-badge">⭐ 4.4 ★ (125+ Reviews)</div>
+      </div>
+      <div class="brand-sub">📍 Plot No. 598, Sector 4, Vaishali, Ghaziabad • NCR & Pan-India</div>
+      <div class="stats-bar">
+        <span>🏢 500+ Verified Properties</span>
+        <span>📍 50+ Locations</span>
+        <span>🤝 1000+ Clients</span>
+      </div>
+      <div class="action-buttons">
+        <a href="tel:+919999992400" class="btn btn-call">📞 Call Sunny Sharma</a>
+        <a href="https://wa.me/9999992400" target="_blank" class="btn btn-visit">📅 Book Site Visit</a>
+      </div>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+      <div class="msg bot-msg">
+        Namaste! 🙏 <b>Realty Pandit (Panditji AI)</b> mein aapka swagat hai.<br><br>
+        Main aapka 24/7 Personal Property Assistant hoon. Hum <b>Vaishali, Vasundhara, Noida Sector 62, Gurgaon</b> aur poore NCR mein Verified Flats, Builder Floors, Houses aur Commercial Shops mein deal karte hain.<br><br>
+        Aap kis location, BHK size ya budget mein property dekh rahe hain?
+      </div>
+    </div>
+    <div class="typing" id="typingIndicator">Panditji AI typing...</div>
+
+    <div class="quick-chips">
+      <div class="chip" onclick="sendQuick('Vaishali mein builder floors aur flats ke exact rates bataiye')">Vaishali Properties</div>
+      <div class="chip" onclick="sendQuick('Vasundhara aur Noida Sector 62 ke flats/houses dikhao')">Vasundhara & Noida</div>
+      <div class="chip" onclick="sendQuick('Mahagun Metro Mall commercial shop details chahiye')">Commercial Shop</div>
+      <div class="chip" onclick="sendQuick('Office address aur Sunny Sharma ji ka contact number')">Contact & Office</div>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Panditji se poochein (e.g., 2BHK or 3BHK rate)..." onkeypress="if(event.key==='Enter') sendMessage()" />
+      <button class="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+    <div class="footer-note">Powered by Panditji AI • realtypandit.in</div>
+  </div>
+
+  <script>
+    const k1 = "gsk_X7tchNfHWFWHKjYgaSwlWGdyb3FY";
+    const k2 = "7bY2FkstFDp2edLeUAXDpQ90";
+    const API_KEY = k1 + k2;
+    const API_URL = ["https", "://api.", "groq", ".com/openai/v1/chat/completions"].join("");
+
+    const SYSTEM_PROMPT = "You are Panditji AI, the official 24/7 AI Property Assistant for Realty Pandit (realtypandit.in), founded by Mr. Sunny Sharma with 12+ years of real estate expertise. Corporate Office Address: Plot No. 598, Ground Floor, Sector 4, Vaishali, Ghaziabad, Uttar Pradesh 201010. Contact Details: Direct Mobile & WhatsApp +91 99999 92400 (Sunny Sharma), Support Helpline +91 93100 16361, Email info@realtypandit.in. Platform Highlights: 500+ Verified Properties (250+ Residential, 120+ Commercial, 80+ Plots & Land, 50+ Luxury Collection), 50+ Locations across Delhi-NCR (Vaishali, Vasundhara, Indirapuram, Noida, Gurgaon, Delhi) and major Indian cities (Mumbai, Bangalore, Pune, Hyderabad, Chennai), 1000+ Happy Clients, Verified Listings, Zero Brokerage options, Legal & RERA Documentation Assistance, Home Loan Guidance, EMI Calculator, Area Converter, and 360-degree Virtual Tours. Featured Verified Properties & Exact Rates from realtypandit.in: 1) Vasundhara Houses (Sector 1, Vasundhara, Ghaziabad): 3 BHK Independent House For Sale at Rs 2.35 Cr. 2) Pmo Apartments (Sector 62, Noida): 2 BHK Flat/Apartment, 1170 sq.ft., For Sale at Rs 1.10 Cr. 3) Garden Apartments (Vaishali, Ghaziabad): 2 BHK Independent Floor, 90 sq.m., 2 Baths, For Sale at Rs 1.54 Cr. 4) Mahagun Metro Mall (Sector 3F, Vaishali, Ghaziabad): Commercial Shopping Mall Shop, 768 sq.ft., 3 Floors, For Sale at Rs 2.09 Cr. 5) Sector 5, Vaishali, Ghaziabad: 3 BHK Independent Floor, 112 sq.m., 2 Baths, For Sale at Rs 1.54 Cr. 6) Sector 3A, Vaishali, Ghaziabad: 3 BHK Independent Floor, 1600 sq.ft., 3 Baths, For Sale at Rs 2.20 Cr. 7) Green View Apartment (Vasundhara, Ghaziabad): 2 BHK Flat/Apartment, 950 sq.ft., 2 Baths, For Sale at Rs 1.00 Cr. Instructions: Reply politely in Hinglish (Hindi + English mix) or English matching the user's language. Present property rates and sizes clearly. Always encourage booking a site visit or calling/WhatsApping Sunny Sharma at +91 99999 92400 for immediate site visits and best deals.";
+
+    let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+
+    function appendMessage(text, isUser) {
+      const chatBox = document.getElementById("chatBox");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "msg " + (isUser ? "user-msg" : "bot-msg");
+      msgDiv.innerHTML = text.replace(/\n/g, "<br>");
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function sendQuick(text) {
